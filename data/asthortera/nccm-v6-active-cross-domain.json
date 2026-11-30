@@ -1,7 +1,8 @@
 {
   "schema_version": "NCCM-V6.5-foundation-fertility-growth-reconciled",
   "created_date": "2026-10-31",
-  "scope": "Year 0 Asthortera; user-ratified decisions through 2026-10-30; earlier NCCM V3/V4 data kept as historical ledger not current six-way primary canon",
+  "last_updated": "2026-11-01",
+  "scope": "Year 0 Asthortera; user-ratified decisions through 2026-11-01; earlier NCCM V3/V4 data kept as historical ledger not current six-way primary canon",
   "provenance": {
     "status": "creator_ratified_full_NCCM_V6_5_canon_C_all_currently_assigned_values; archived_modeling_inputs_preserved_only_for_provenance",
     "previous_source": "data/asthortera/nccm-v3-14-country-comparative-model.json",
@@ -12,8 +13,7 @@
     "unchanged_national_gdp_share": true,
     "legacy_ratios_58_22_10_7_3": "superseded; never current planet primary distribution",
     "deferred_18_states": "Canon C: 18-country combined 804B residual (SDI 0.8984017412935316; TFR 1.900696517412935; real growth 0.03688730813469307) is approved as ONE statistical aggregate, not 18 independent invented national censuses",
-    "missing_local_facts": "five new country land area/ancestry/fertility/inflation/gini remain unavailable; no values are fabricated",
-    "legacy_local_fx_ambiguities": "KRB vs KRF (Krisberia) and MPT vs MWV (Mapether) remain unresolved historical code crosswalks",
+    "missing_local_facts": "five new country primary ancestry/median age/life expectancy/urbanization/inflation/gini/debt/unemployment remain unavailable; no values are fabricated (terrestrial land areas and Year 0 TFR/growth are now ratified Canon C)",
     "migration_decision": "Creator ratified: Astrostelia exports 35B and Lenternow exports 40B to Scenrepolia/Calespia/Ethaptoria/Krisberia. Source percentages and SDI stay fixed; conserve all six ancestry categories globally.",
     "model_output_income_rule": "At this migration-only decision, national GDP and GDP-share totals remain frozen at V6.1 (no automatic new productivity/output claim). GDP per capita and zero-primary-income-bridge GNI per capita are recomputed; changes are accounting effects not welfare measurements.",
     "ancestry_representativity_change": "The global six-class proxy remains fixed at the approved pre-migration 3288B 14-nation weighted representation; the current 3213B subset alone cannot replace it without altering the global mix.",
@@ -22,7 +22,58 @@
     "pencilfania_krisberia_foundation_correction": "Creator ratified Pencilfania 2732 BAC (supersedes 2694); Krisberia 2320 BAC unconditional, no historic territorial-completion precondition.",
     "planet_growth_2026_10_31": "Planet Year 0 real GDP growth recalibrated to creator-ratified 4%, not 7.5%; other period 1010 BAC/950 BAC historic references unchanged.",
     "fertility_recalibration_2026_10_31": "14 original countries: V6.4 candidate TFR ×1.02, 2-decimal; five additions: independent scenario values 1.66,1.72,1.89,1.73,2.01; aggregate 18-state TFR is population-weighted mathematical residual. This is explicitly not a biological true age-specific TFR aggregation without childbearing-age denominator.; The creator has now adopted these V6.5 numerical TFR outputs as CANON C, preserving population-weighted aggregation as the working definition rather than reclassifying as raw survey fact.",
-    "national_growth_recalibration_2026_10_31": "14 national pre-rebase real GDP growth ×0.535, round to 0.01 percentage point; five new country growth scenarios 4.25%,3.90%,4.10%,4.20%,4.00%; remaining 18-country GDP-weighted growth residual chosen to close planet 4%. Relative historic rates preserved approximately, absolute planet 7.5% replaced.; The creator has now adopted these V6.5 national and 18-state residual growth figures as CANON C, with GDP share weighted accounting assumptions preserved."
+    "national_growth_recalibration_2026_10_31": "14 national pre-rebase real GDP growth ×0.535, round to 0.01 percentage point; five new country growth scenarios 4.25%,3.90%,4.10%,4.20%,4.00%; remaining 18-country GDP-weighted growth residual chosen to close planet 4%. Relative historic rates preserved approximately, absolute planet 7.5% replaced.; The creator has now adopted these V6.5 national and 18-state residual growth figures as CANON C, with GDP share weighted accounting assumptions preserved.",
+    "current_currency_codes": {
+      "Kalgered": "KAL",
+      "Krisberia": "KRF",
+      "Mapether": "MWV",
+      "status": "Canon C — sole active national currency code each (aligned with content/laws/alreo.md and content/factions/*.md)",
+      "ratified_date": "2026-10-31"
+    },
+    "kalgered_consumption_ratification_2026_10_31": "Creator adopted five-band Year 0 private consumption model (2%/18%/45%/30%/5% across KAL 0–999.99, 1,000–4,999.99, 5,000–19,999.99, 20,000–59,999.99, and 60,000+ per resident per day; documented in content/factions/kalgered.md). Former 99% spending strata is archival only; observed household microdata and within-band means remain unassigned.",
+    "spatial_national_area_ratification_2026_11_01": {
+      "status": "C_creator_ratified",
+      "unit": "million km2 terrestrial land area, not maritime waters or volumetric habitation",
+      "amendments": {
+        "Beluftner": {
+          "from_archived_vintage": 88,
+          "current": 363
+        },
+        "Calespia": {
+          "current": 120
+        },
+        "Ethaptoria": {
+          "current": 110
+        },
+        "Mapether": {
+          "current": 91
+        },
+        "Krisberia": {
+          "current": 75
+        },
+        "Scenrepolia": {
+          "current": 100
+        }
+      },
+      "terrestrial_area_accounting_million_km2": {
+        "countries_14_sum": 2176,
+        "countries_14_previous_archived_sum": 1901,
+        "countries_5_sum": 496,
+        "countries_19_sum": 2672,
+        "remaining_18_unallocated_envelope": 1831,
+        "planet_total": 4503
+      },
+      "unknowns_remain_unassigned": [
+        "18_residual_individual_land_areas",
+        "country_border_polygons",
+        "occupied_constructed_habitable_volume_km3",
+        "marine_habitat_capacity",
+        "residence_by_depth"
+      ],
+      "maritime_hargenbor_civilian_underwater_floor_m": -1000,
+      "maritime_hargenbor_legal_depth_m": -36000
+    },
+    "spatial_3d_distribution_ratification_2026_11_01": "Creator ratified prior 19-nation N/A/O/D land-cover and L/G/W/F primary-habitat percentage pairs; established land areas unchanged; volume/geometry unassigned."
   },
   "planet": {
     "population_billion": 4412,
@@ -155,7 +206,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.075,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 58,
+          "urban_active": 15,
+          "urban_operational_low_or_biological_zero": 14,
+          "urban_dormant": 13
+        },
+        "principal_habitat_pct": {
+          "surface_land": 70,
+          "underground": 22,
+          "underwater": 2,
+          "floating": 6
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Depcutland",
@@ -202,7 +275,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.075,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 67,
+          "urban_active": 10,
+          "urban_operational_low_or_biological_zero": 12,
+          "urban_dormant": 11
+        },
+        "principal_habitat_pct": {
+          "surface_land": 75,
+          "underground": 18,
+          "underwater": 2,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Kalgered",
@@ -249,7 +344,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.069,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 78,
+          "urban_active": 8,
+          "urban_operational_low_or_biological_zero": 9,
+          "urban_dormant": 5
+        },
+        "principal_habitat_pct": {
+          "surface_land": 80,
+          "underground": 14,
+          "underwater": 1,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Aurastelia",
@@ -296,7 +413,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.07,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 84,
+          "urban_active": 6,
+          "urban_operational_low_or_biological_zero": 6,
+          "urban_dormant": 4
+        },
+        "principal_habitat_pct": {
+          "surface_land": 83,
+          "underground": 12,
+          "underwater": 1,
+          "floating": 4
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Astrostelia",
@@ -343,7 +482,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.078,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 67,
+          "urban_active": 12,
+          "urban_operational_low_or_biological_zero": 12,
+          "urban_dormant": 9
+        },
+        "principal_habitat_pct": {
+          "surface_land": 76,
+          "underground": 17,
+          "underwater": 1,
+          "floating": 6
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Lenternow",
@@ -390,7 +551,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.073,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 62,
+          "urban_active": 14,
+          "urban_operational_low_or_biological_zero": 13,
+          "urban_dormant": 11
+        },
+        "principal_habitat_pct": {
+          "surface_land": 74,
+          "underground": 13,
+          "underwater": 3,
+          "floating": 10
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Taramistry",
@@ -437,7 +620,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.082,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 64,
+          "urban_active": 11,
+          "urban_operational_low_or_biological_zero": 13,
+          "urban_dormant": 12
+        },
+        "principal_habitat_pct": {
+          "surface_land": 77,
+          "underground": 17,
+          "underwater": 2,
+          "floating": 4
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Moreg",
@@ -484,7 +689,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.083,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 65,
+          "urban_active": 10,
+          "urban_operational_low_or_biological_zero": 14,
+          "urban_dormant": 11
+        },
+        "principal_habitat_pct": {
+          "surface_land": 72,
+          "underground": 20,
+          "underwater": 2,
+          "floating": 6
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Pencilfania",
@@ -531,7 +758,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.071,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 82,
+          "urban_active": 7,
+          "urban_operational_low_or_biological_zero": 6,
+          "urban_dormant": 5
+        },
+        "principal_habitat_pct": {
+          "surface_land": 84,
+          "underground": 10,
+          "underwater": 2,
+          "floating": 4
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Stelpadland",
@@ -587,7 +836,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.068,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 90,
+          "urban_active": 3,
+          "urban_operational_low_or_biological_zero": 4,
+          "urban_dormant": 3
+        },
+        "principal_habitat_pct": {
+          "surface_land": 85,
+          "underground": 9,
+          "underwater": 3,
+          "floating": 3
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Pasgerflit",
@@ -634,7 +905,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.082,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 63,
+          "urban_active": 10,
+          "urban_operational_low_or_biological_zero": 14,
+          "urban_dormant": 13
+        },
+        "principal_habitat_pct": {
+          "surface_land": 69,
+          "underground": 23,
+          "underwater": 3,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Hargenbor",
@@ -681,14 +974,49 @@
       "real_gdp_growth_pre_rebase_v64": 0.067,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "maritime_spatial_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference_datum": "mean_sea_level_z_zero",
+        "z_positive": "up",
+        "civilian_public_underwater_urban_z_min_m": -1000,
+        "civilian_public_underwater_urban_z_max_m": 0,
+        "deepest_maritime_sovereignty_z_m": -36000,
+        "policy": "permanent civilian/public underwater urban habitation only between -1000 m and sea level; deeper sovereign depths reserved for permitted non-residential research, transport, naval and monitoring activities",
+        "distinction": "jurisdiction_extent_is_not_civilian_settlement_extent",
+        "natural_sunlight_caveat": "natural daylight becomes weak well before one kilometer; civilian habitats near the lower limit require artificial lighting; do not claim all 0-to-1000-m depth has usable sunlight",
+        "civilian_underwater_population_pct": null,
+        "civilian_depth_distribution": null
+      },
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 85,
+          "urban_active": 5,
+          "urban_operational_low_or_biological_zero": 6,
+          "urban_dormant": 4
+        },
+        "principal_habitat_pct": {
+          "surface_land": 46,
+          "underground": 8,
+          "underwater": 42,
+          "floating": 4
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Beluftner",
       "source": "content/factions/beluftner.md",
       "statistics_status": "creator_ratified_NCCM_V6_5_current_assigned_national_model_C",
       "population_billion": 91,
-      "land_area_million_km2": 88,
+      "land_area_million_km2": 363,
       "sdi": 0.896,
       "sdi_individual_component": 0.902,
       "sdi_institution_component": 0.887,
@@ -728,7 +1056,30 @@
       "real_gdp_growth_pre_rebase_v64": 0.062,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 87,
+          "urban_active": 4,
+          "urban_operational_low_or_biological_zero": 5,
+          "urban_dormant": 4
+        },
+        "principal_habitat_pct": {
+          "surface_land": 82,
+          "underground": 12,
+          "underwater": 2,
+          "floating": 4
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Cenrestier",
@@ -775,7 +1126,29 @@
       "real_gdp_growth_pre_rebase_v64": 0.067,
       "tfr_status": "C_creator_ratified_NCCM_V6_5_population_weighted_proxy_convention",
       "real_gdp_growth_status": "C_creator_ratified_NCCM_V6_5_GDP_share_weighted_growth_convention",
-      "canon_status": "C"
+      "canon_status": "C",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 81,
+          "urban_active": 7,
+          "urban_operational_low_or_biological_zero": 7,
+          "urban_dormant": 5
+        },
+        "principal_habitat_pct": {
+          "surface_land": 80,
+          "underground": 16,
+          "underwater": 1,
+          "floating": 3
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     }
   ],
   "countries_5": [
@@ -790,7 +1163,7 @@
       "specialization": "Electromagnetism; induction and materials",
       "specialization_factor": 1.23,
       "country_specific_ancestry_status": "not_ratifed",
-      "land_area_million_km2": null,
+      "land_area_million_km2": 100,
       "median_age_years": null,
       "tfr": 1.66,
       "annual_inflation": null,
@@ -829,7 +1202,30 @@
       "tfr_status": "C_creator_ratified_national_TFR_NCCM_V6_5_approved_census_model",
       "real_gdp_growth": 0.0425,
       "real_gdp_growth_status": "C_creator_ratified_national_real_growth_NCCM_V6_5_approved_economic_model",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 74,
+          "urban_active": 10,
+          "urban_operational_low_or_biological_zero": 9,
+          "urban_dormant": 7
+        },
+        "principal_habitat_pct": {
+          "surface_land": 78,
+          "underground": 14,
+          "underwater": 3,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Krisberia",
@@ -842,14 +1238,14 @@
       "specialization": "Crystal craftsmanship and advanced materials",
       "specialization_factor": 1.17,
       "country_specific_ancestry_status": "not_ratifed",
-      "land_area_million_km2": null,
+      "land_area_million_km2": 75,
       "median_age_years": null,
       "tfr": 1.72,
       "annual_inflation": null,
       "fx": {
         "code": "KRF",
         "usd_per_local_unit": 86.2,
-        "status": "approved_scenario_fx; legacy_crosswalk_open_if_applicable"
+        "status": "approved_scenario_fx; sole_active_code_canon_C_2026-10-31"
       },
       "gdp_planet_share": 0.00844897538880747,
       "gdp_usd_annual_V6": 954512909832075000000,
@@ -881,7 +1277,30 @@
       "tfr_status": "C_creator_ratified_national_TFR_NCCM_V6_5_approved_census_model",
       "real_gdp_growth": 0.039,
       "real_gdp_growth_status": "C_creator_ratified_national_real_growth_NCCM_V6_5_approved_economic_model",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 73,
+          "urban_active": 10,
+          "urban_operational_low_or_biological_zero": 10,
+          "urban_dormant": 7
+        },
+        "principal_habitat_pct": {
+          "surface_land": 73,
+          "underground": 19,
+          "underwater": 2,
+          "floating": 6
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Mapether",
@@ -894,14 +1313,14 @@
       "specialization": "Fashion and textiles",
       "specialization_factor": 1.08,
       "country_specific_ancestry_status": "not_ratifed",
-      "land_area_million_km2": null,
+      "land_area_million_km2": 91,
       "median_age_years": null,
       "tfr": 1.89,
       "annual_inflation": null,
       "fx": {
         "code": "MWV",
         "usd_per_local_unit": 77.6,
-        "status": "approved_scenario_fx; legacy_crosswalk_open_if_applicable"
+        "status": "approved_scenario_fx; sole_active_code_canon_C_2026-10-31"
       },
       "gdp_planet_share": 0.0100429063842716,
       "gdp_usd_annual_V6": 1.13458536152455e+21,
@@ -933,7 +1352,30 @@
       "tfr_status": "C_creator_ratified_national_TFR_NCCM_V6_5_approved_census_model",
       "real_gdp_growth": 0.040999999999999995,
       "real_gdp_growth_status": "C_creator_ratified_national_real_growth_NCCM_V6_5_approved_economic_model",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 77,
+          "urban_active": 7,
+          "urban_operational_low_or_biological_zero": 9,
+          "urban_dormant": 7
+        },
+        "principal_habitat_pct": {
+          "surface_land": 79,
+          "underground": 10,
+          "underwater": 6,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Ethaptoria",
@@ -946,7 +1388,7 @@
       "specialization": "Combinatorial education and puzzle simulation",
       "specialization_factor": 1.16,
       "country_specific_ancestry_status": "not_ratifed",
-      "land_area_million_km2": null,
+      "land_area_million_km2": 110,
       "median_age_years": null,
       "tfr": 1.73,
       "annual_inflation": null,
@@ -985,7 +1427,30 @@
       "tfr_status": "C_creator_ratified_national_TFR_NCCM_V6_5_approved_census_model",
       "real_gdp_growth": 0.042,
       "real_gdp_growth_status": "C_creator_ratified_national_real_growth_NCCM_V6_5_approved_economic_model",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 70,
+          "urban_active": 11,
+          "urban_operational_low_or_biological_zero": 11,
+          "urban_dormant": 8
+        },
+        "principal_habitat_pct": {
+          "surface_land": 74,
+          "underground": 17,
+          "underwater": 4,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     },
     {
       "name": "Calespia",
@@ -998,7 +1463,7 @@
       "specialization": "Agribiotechnology gastronomy and food science",
       "specialization_factor": 1.12,
       "country_specific_ancestry_status": "not_ratifed",
-      "land_area_million_km2": null,
+      "land_area_million_km2": 120,
       "median_age_years": null,
       "tfr": 2.01,
       "annual_inflation": null,
@@ -1037,7 +1502,30 @@
       "tfr_status": "C_creator_ratified_national_TFR_NCCM_V6_5_approved_census_model",
       "real_gdp_growth": 0.04,
       "real_gdp_growth_status": "C_creator_ratified_national_real_growth_NCCM_V6_5_approved_economic_model",
-      "canon_status": "C"
+      "canon_status": "C",
+      "land_area_status": "C_creator_ratified_2026-11-01_national_land_footprint_only_not_ocean_or_habitable_volume",
+      "spatial_3d_canon": {
+        "status": "C_creator_ratified_2026-11-01",
+        "reference": "Year 0",
+        "land_surface_pct": {
+          "nature_minimal_intervention": 71,
+          "urban_active": 9,
+          "urban_operational_low_or_biological_zero": 10,
+          "urban_dormant": 10
+        },
+        "principal_habitat_pct": {
+          "surface_land": 77,
+          "underground": 15,
+          "underwater": 3,
+          "floating": 5
+        },
+        "land_footprint_denominator": "national terrestrial area only",
+        "habitat_denominator": "unique usual residents of country",
+        "polygon": null,
+        "constructed_volume_km3": null,
+        "habitable_volume_km3": null,
+        "marine_vertical_resident_distribution": null
+      }
     }
   ],
   "aggregate_remaining_18": {
@@ -1073,18 +1561,13 @@
     },
     {
       "severity": "P1",
-      "code": "FX_LOCAL_CODE_CROSSWALK",
-      "description": "KRB/KRF and MPT/MWV historical currency codes not resolved"
-    },
-    {
-      "severity": "P1",
       "code": "NATIONAL_ANCESTRY_NEW_FIVE_UNASSIGNED",
       "description": "planet representation 14-based is not separate census of each new state"
     },
     {
-      "severity": "P1",
-      "code": "KALGERED_SPENDING_99_PERCENT",
-      "description": "legacy 99% spending strata still lacks creator approved reclassification"
+      "severity": "P2",
+      "code": "KALGERED_CONSUMPTION_SURVEY_MICRODATA_UNASSIGNED",
+      "description": "Creator ratified five-band fictional Year 0 consumption distribution; observed household/person microdata, within-band means and sample uncertainty remain unavailable; former 99% classification is archival only."
     },
     {
       "severity": "P2",
@@ -1329,16 +1812,39 @@
   "canon_ratification": {
     "status": "C",
     "ratified_date": "2026-10-31",
+    "spatial_amendment_date": "2026-11-01",
     "authority": "Creator's most recent decision in this conversation supersedes contradictory historic V2/V3/V4 sources",
-    "scope": "ALL currently populated NCCM V6.5 Year 0 worldbuilding remodeling values are adopted as canonical model values, including 14+5+18 nation partition, 75B migration, six-way primary ancestry, 19 national population/SDI/TFR/growth, macro GDP/GNI accounting, 18-state aggregate residuals, sovereign founding chronology and Stelpadland debt/finished furniture",
+    "scope": "ALL currently populated NCCM V6.5 Year 0 worldbuilding remodeling values are adopted as canonical model values, including 14+5+18 nation partition, 75B migration, six-way primary ancestry, 19 national population/SDI/TFR/growth, macro GDP/GNI accounting, 18-state aggregate residuals, sovereign founding chronology and Stelpadland debt/finished furniture; sole active national currency codes KAL (Kalgered), KRF (Krisberia) and MWV (Mapether); 2026-11-01 terrestrial land areas (Beluftner 363, Calespia 120, Ethaptoria 110, Mapether 91, Krisberia 75, Scenrepolia 100 million km²), 19-nation Spatial 3D surface/habitat composition, and Hargenbor maritime depth boundaries (−1,000 m civilian urban floor / −36,000 m sovereign maritime depth)",
     "interpretation": "C means creator-approved truth within the adopted modeling universe, including derived/accounting parameters; it does not assert independent historical observation, clinical species-specific cohort evidence, or detailed production microdata",
     "unknowns_remain_unknown": [
-      "18 unallocated individual national profiles",
-      "five added countries individual primary ancestry/land area and other unassigned measures",
+      "18 unallocated individual national profiles (including individual terrestrial land areas within the 1,831 million km2 unallocated envelope)",
+      "five added countries individual primary ancestry and other unassigned vital/macro measures (terrestrial land areas and Year 0 TFR/growth are now ratified Canon C)",
       "species-specific reproductive cohort ages and underlying total fertility measurement",
       "separately measured real GDP chain-volume deflators",
-      "unresolved historical currency-code equivalences"
+      "unassigned 3D geometric measurements (country border polygons, occupied/constructed/habitable volume km3, marine habitat capacity, and residence-by-depth distributions)"
     ],
     "supersedes": "Older V2/V3/V4 current-year tables, five-category 58/22/10/7/3 lineage, 23-state residual, 7.5% Year 0 growth, unratified 42% Stelpadland debt and any conditional 2320 BAC Krisberia founding"
+  },
+  "spatial_volumetric_canon": {
+    "status": "C_creator_ratified_2026-11-01",
+    "spatial_modes": "N/A/O/D terrestrial land footprint; L/G/W/F primary usual-resident homes",
+    "denominators_independent": true,
+    "nature_class_not_biological_zero": true,
+    "dormancy_not_abandonment": true,
+    "operational_state_distinct_from_biological_occupancy": true,
+    "legal_rights_distinct_from_residence": true,
+    "terrestrial_known_area_million_km2": 2672,
+    "unallocated_terrestrial_envelope_million_km2": 1831,
+    "unknown_area_countries": [],
+    "residual_18_land_disaggregation": null,
+    "residual_18_habitat_census": null,
+    "horizontal_spatial_crs": null,
+    "actual_built_voxel_geometry": null,
+    "typical_planning_z_min_m": -20000,
+    "typical_planning_z_max_m": 20000,
+    "hargenbor_public_civilian_underwater_z_min_m": -1000,
+    "hargenbor_sovereign_maritime_z_min_m": -36000,
+    "underwater_population_depth_series": null,
+    "addresses_4d_5d": "separate navigation; no extra km3"
   }
 }
