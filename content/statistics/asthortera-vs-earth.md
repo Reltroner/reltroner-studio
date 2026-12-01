@@ -541,9 +541,9 @@ Reltronland demonstrates how Asthortera changes the meaning of a sovereign state
 
 Reltronland is canonically:
 
-- an **Apex Superpower Nation-Faction**;
-- a **Cyber-Meritocratic Republic**;
-- the civilizational manifestation of **Astralis Pinnacle**;
+- an **Apex Superpower Nation-Faction** (first in modern aggregate national capacity);
+- organized through **Distributed Sovereign Node Governance (DSNG)** with independent local productive nodes and lawful public institutions;
+- a rebellious sovereign state influenced by **Astralis Pinnacle** philosophy without compulsory institutional affiliation;
 - home to approximately **855 billion sentient beings**;
 - and spread across approximately **104 million km²**.
 

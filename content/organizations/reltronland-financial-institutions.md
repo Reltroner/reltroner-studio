@@ -20,6 +20,8 @@ In the world of Reltronland, financial sovereignty is not a tool for dominance â
 
 ### 1. **AFRI** â€” *Astralis Financial Resilience Institution*
 
+*(Current functional designation: **Reltronland Financial Resilience Institution**; legacy heading retained for deep-link compatibility.)*
+
 * **Equivalent to:** IMF
 * **Mission:** To stabilize planetary economies not through austerity, but through consciousness-aligned clarity.
 * **Key Features:**
@@ -41,7 +43,7 @@ In the world of Reltronland, financial sovereignty is not a tool for dominance â
   * Conscious urban redevelopment
 * **Funding Model:**
 
-  * **Astralis Sovereign Bond Pool**
+  * **Sovereign Resilience Bond Pool**
   * **Void-backed Digital Credit Protocols**
 
 ---
@@ -53,7 +55,7 @@ In the world of Reltronland, financial sovereignty is not a tool for dominance â
 * **Instruments Managed:**
 
   * **Merit Score Tokens (MST)**
-  * **Astralis Value Contracts (AVC)**
+  * **Value Stewardship Contracts (VSC)**
   * **Deprivation-Awareness Derivatives (DAD)**
 * **Security Model:** Zero-trust vault infrastructure governed by quantum-AI consensus.
 
@@ -82,7 +84,7 @@ The council does not command â€” it anchors direction.
 
 ### ðŸ§  Eligibility  
 No civilization can integrate by force or deception.  
-Access is only granted to those who have passed the **Astralis Alignment Assessment** â€” a measure of their internal consistency, ethical structure, and consciousness development.
+Access is granted to institutions that meet statutory compliance under the **Institutional Integrity Assessment** â€” a measure of governance accountability, ethical structure, and risk discipline (independent of personal philosophical affiliation).
 
 ---
 

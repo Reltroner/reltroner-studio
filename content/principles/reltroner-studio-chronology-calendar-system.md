@@ -761,7 +761,7 @@ The following rules should govern the Reltroner Studio chronology system.
 8. Large historical timelines should follow cause → event → consequence, not only date listing.
 9. BAC ranges must move from larger BAC numbers to smaller BAC numbers.
 10. Voidnight is a calendar phenomenon, not a thirteenth month.
-11. The astronomical calendar provides physical structure.
+11. Layer 1 pairs the 365-day civil calendar with the planet's astronomical cycles for natural physical structure.
 12. Civilizational calendars provide cultural identity.
 13. BAC/AC provides universal readability.
 14. Narrative epochs provide franchise-scale organization.

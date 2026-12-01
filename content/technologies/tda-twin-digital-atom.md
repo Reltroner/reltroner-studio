@@ -5,7 +5,7 @@ image: "/images/tda-twin-digital-atom.webp"
 author: "Rei Reltroner"
 date: "2025-11-28"
 published: true
-category: "Astralis Pinnacle Technology"
+category: "Reltronland Multireality Systems Technology"
 tags:
   - Reltronland
   - Twin Digital Atom
@@ -728,6 +728,8 @@ TDA is **not** installed as ordinary software. It is embedded as a **hyperdimens
 
 ### 2.3 Station Layer — Astralis Colossus Stations
 
+*(Current functional designation: **Colossus Stations**; legacy heading retained for deep-link compatibility.)*
+
 - **VLC Core Vaults**: large-scale **Void-Lattice Crystal** arrays.  
 - Centralized **MSRM (Multi-State Reality Matrix)** clusters.  
 - **Function:**  
@@ -840,8 +842,8 @@ to map **THRM** (Tetration-Hyperdimensional Reltronic Model) into concrete RSC o
 
 ### Phase 0 — Concept & Security Accreditation (3–6 months)
 
-* Clearance **∆-8** and Astralis Council review.
-* Build a small **VLC test module** in an Astralis Colossus safe vault.
+* Clearance **∆-8** and Strategic Oversight Council review.
+* Build a small **VLC test module** in a Colossus safe vault.
 * Define security classes and red-line conditions for TDA operations.
 
 ### Phase 1 — Edge Pilots (6–12 months)
@@ -869,7 +871,7 @@ to map **THRM** (Tetration-Hyperdimensional Reltronic Model) into concrete RSC o
 
 ### Phase 3 — Station & Nexus Full Deployment (24–48 months)
 
-* Bring full **MSRM arrays** online in 2 Astralis Colossus Stations.
+* Bring full **MSRM arrays** online in 2 Colossus Stations.
 * Establish federated T-Engine mesh connecting:
 
   * fleet,
@@ -975,7 +977,7 @@ to map **THRM** (Tetration-Hyperdimensional Reltronic Model) into concrete RSC o
   RSC void-mining rights supply **V_f** directly to VLC cores, prioritized via Sentient Asset Board channels.
 
 * **VLC Crystal Fabrication**
-  Crystals are produced in **Theartenra orbital foundries** under Technomind oversight and shipped to Astralis Colossus Stations.
+  Crystals are produced in **Theartenra orbital foundries** under Technomind oversight and shipped to Colossus Stations.
 
 * **Field Maintenance**
   Modular NMS replacement kits for HPC modules; micro-repair bots trained to reconstruct VLC nanostructures **in situ**, without extraction.
@@ -1106,7 +1108,7 @@ to map **THRM** (Tetration-Hyperdimensional Reltronic Model) into concrete RSC o
    Build and deploy an **HPC module** on a single Quantum Supercruiser with strong isolation and dual REC protections.
 
 3. **Mid-Term Priority**
-   Bring **MSRM online** in at least one Astralis Colossus Station; integrate **Sentient Commander OX-71** for command redundancy.
+   Bring **MSRM online** in at least one Colossus Station; integrate **Sentient Commander OX-71** for command redundancy.
 
 4. **Long-Term Priority**
    Full T-Engine mesh across the fleet and probes; doctrine rewrite; standing **Tribunal charter** formalized for ongoing ethical oversight.
@@ -1216,7 +1218,7 @@ All layers combined form the **Reality Stack**:
 RS = ⨁(L=0)^(N)TDA_L
 ```
 
-The **Reality Stack (RS)** is stored and managed inside **MSRM vaults** within **Astralis Colossus Stations**.
+The **Reality Stack (RS)** is stored and managed inside **MSRM vaults** within **Colossus Stations**.
 
 ---
 

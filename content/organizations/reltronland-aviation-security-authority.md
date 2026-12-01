@@ -811,7 +811,9 @@ Strategic law preserves the state and its critical systems.
 
 ## Layer Three — Astralis Preservation Law
 
-Astralis Preservation Law exists for threats that exceed ordinary public and national-security categories.
+*(Current functional designation: **Existential Preservation Law**; legacy heading retained for deep-link compatibility.)*
+
+Existential Preservation Law exists for threats that exceed ordinary public and national-security categories.
 
 It is designed for:
 
@@ -819,7 +821,7 @@ It is designed for:
 - Nytherion influence
 - Civilizational-memory compromise
 - Strategic consciousness preservation
-- Long-term Astralis continuity
+- Long-term civilizational continuity
 
 RASA does not control this legal layer.
 
@@ -834,7 +836,7 @@ When that occurs, RASA’s responsibility is to:
 - Protect public safety
 - Maintain institutional integrity
 
-Astralis Preservation Law preserves existence.
+Existential Preservation Law preserves existence.
 
 ---
 

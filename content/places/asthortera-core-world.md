@@ -22,7 +22,7 @@ It is a planet of **civilizational reinvention**.
 
 Across the galaxy, Asthortera is viewed as the place where stagnant, collapsed, exiled, or displaced civilizations attempt to rebuild themselves through clarity, education, discipline, and conscious evolution.
 
-It is the birthplace of **Reltronland**, the dominant apex nation of Asthortera and the strongest institutional manifestation of Astralis-aligned civilization.
+It is the birthplace of **Reltronland**, the modern aggregate apex sovereign state of Asthortera organized under **Distributed Sovereign Node Governance (DSNG)** — shaped by Astralis philosophy while coexisting with independent peer civilizations that resist Nytherion through their own institutions and values.
 
 Asthortera is not perfect.
 It is awake, contested, ambitious, and constantly tested by the tension between **Astralis** and **Nytherion Abyss**.

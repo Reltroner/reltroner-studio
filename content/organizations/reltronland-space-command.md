@@ -652,6 +652,8 @@ Seniority alone does not confer authority.
 
 ### 👑 Astralis Sovereign Executor (ASE)
 
+*(Current functional title: **Sovereign Strategic Executor**; legacy heading retained for deep-link compatibility.)*
+
 -   **Current Holder:** Reyvin Castor
 -   **Rank Code:** ∆-0
 -   **Role:** Highest operational and doctrinal authority of RSC
@@ -955,7 +957,7 @@ These systems are governed by RSC's strategic ethics protocols.
 
 Maintain independent funding through:
 
--   Astralis Bonds
+-   Sovereign Strategic Bonds
 -   Resource rights
 -   Strategic licensing
 -   Infrastructure revenue
@@ -1090,6 +1092,8 @@ families.
 
 ## 21.4 🏰 Astralis Colossus Stations
 
+*(Current functional designation: **Colossus Stations**; legacy heading retained for deep-link compatibility.)*
+
 ![astralis-colossus-stations](/images/astralis-colossus-stations.webp)
 
 -   **Role:** Orbital command fortress and sentient citadel node
@@ -1101,7 +1105,7 @@ families.
     -   Planetary Shield Uplink
     -   Blackhole Resonance Stabilizer
     -   Interdimensional Tribunal Chambers
-    -   Astralis Mirror Network Anchor
+    -   Strategic Mirror Network Anchor
 -   **FTL:** Slow hyperspace relocation
 -   **Operational Registered Mass:** \~140 million metric tons
 -   **Expanded Structural/Anchored Mass Envelope:** \~30--60 billion
@@ -1186,7 +1190,7 @@ It emphasizes:
 
 ### Legend
 
--   **\[AC\]** = Astralis Colossus Station
+-   **\[AC\]** = Colossus Station
 -   **\[TP\]** = Tron-Prime Capital Ships
 -   **\[QS\]** = Quantum Supercruisers
 -   **\[EI\]** = Elite Interceptor Wings
@@ -1198,7 +1202,7 @@ It emphasizes:
 
 ### Central Fortification
 
-Astralis Colossus Station anchors the formation.
+Colossus Station anchors the formation.
 
 ### Capital Wing Flanks
 
@@ -1780,7 +1784,7 @@ It is to ensure that greater power is accompanied by greater clarity.
 -   Capabilities:
     -   Planetary Defense Uplink
     -   Interdimensional Tribunal Facility
-    -   Astralis Mirror Network Anchor
+    -   Strategic Mirror Network Anchor
 -   FTL: Slow gravitational hyperspace relocation --- Class ZR
 
 ### \[ASSET CODE: VF-SP50\] --- Voidfront Surveillance Probes
