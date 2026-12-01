@@ -212,7 +212,7 @@ These six shares are the creator-adopted **14-country representative planetary a
 | **Water Surface** | **~52%** | **~71%** |
 | **Land Surface** | **~48%** | **~29%** |
 | **Natural Moons** | **12** | **1** |
-| **Surface Gravity** | **~11 m/s²** | **~9.8 m/s²** |
+| **Surface Gravity** | **1 g (9.80665 m/s² reference)** | **~9.8 m/s²** |
 | **Sentient Population** | **~4.412 trillion** | External reference only; date-dependent |
 | **Average SDI** | **0.947 / 1.000** | Not applicable |
 | **Median Age** | **~252 years** | External reference only |
@@ -801,9 +801,11 @@ Asthortera is orbited by **12 natural satellites**.
 
 The established lunar system includes:
 
-- **4 major moons**, described as Earth-sized;
+- **4 major moons** with established diameters of 6,900–7,300 km, all smaller than Earth;
 - **8 minor moons**, functioning as smaller dwarf satellites;
-- and a symbolic relationship between the twelve moons and the twelve-month calendar.
+- and a symbolic relationship between the twelve moons and the twelve-month civil calendar.
+
+The civil year is 365 days. The astronomical revolution is approximately 668 civil days, as recorded in the [chronology](/principles/reltroner-studio-chronology-calendar-system).
 
 The existence of twelve moons does not mean all twelve must always be visible simultaneously.
 
@@ -838,13 +840,7 @@ The twelve moons therefore function as a **planetary identity anchor**, not a ri
 
 # 16. 🪐 Gravity and Biological Adaptation
 
-Asthortera's current canonical surface gravity is approximately:
-
-> **11 m/s²**
-
-This is about **1.12 times Earth's surface gravity**.
-
-Despite the stronger gravitational environment, Asthorteran humans and human-like populations maintain relatively tall average heights.
+Asthortera uses the Earth-equivalent reference **1 g (9.80665 m/s²)**. Its larger radius does not imply higher surface gravity. The external mass and density calculations and their limits are documented in the [Aurioneir system](/places/aurioneira-system).
 
 ## Average Adult Height
 
@@ -863,7 +859,7 @@ Over long evolutionary and migratory periods, populations developed:
 - denser musculature;
 - improved cardiovascular efficiency;
 - more resilient connective tissue;
-- and body proportions adapted to elevated gravitational loading.
+- and body proportions adapted to local conditions.
 
 ## 16.2 Advanced Medicine and Nutrition
 
@@ -876,7 +872,7 @@ High-SDI societies provide:
 - regenerative treatment;
 - and long-term developmental healthcare.
 
-These systems allow healthy vertical growth despite stronger gravity.
+These systems support healthy growth.
 
 ## 16.3 Selection and Biomechanical Adaptation
 
@@ -1115,7 +1111,7 @@ Its defining measurements are:
 - **Volume:** ~78.85× Earth's
 - **Land surface:** ~30.4× Earth's total terrestrial land area
 - **Sentient population:** ~4.412 trillion
-- **Surface gravity:** ~11 m/s²
+- **Surface gravity:** 1 g (9.80665 m/s² reference)
 - **Natural moons:** 12
 - **Median age:** ~252 years
 - **Life expectancy:** ~475 years
