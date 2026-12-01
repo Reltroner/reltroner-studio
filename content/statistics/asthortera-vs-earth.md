@@ -1122,7 +1122,7 @@ Its civilizations can occupy territories comparable to or larger than entire Ear
 
 Its skies may contain several moons.
 
-Its populations can remain biologically adapted to higher gravity while benefiting from advanced medical and nutritional systems.
+Its populations benefit from advanced medical and nutritional systems without living under a higher surface-gravity reference than Earth's.
 
 Its nations can become deeply interdependent without becoming culturally identical.
 
