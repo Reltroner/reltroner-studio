@@ -69,6 +69,58 @@ test('invalid heading ID overrides fail for missing, ambiguous and conflicting t
   );
 });
 
+test('multiple overrides preserve heading formatting, levels and ordinary ID suffixes', async () => {
+  const source = '# Corrected **title**\n\n## Corrected title\n\n### Independent section\n\n#### Independent section';
+  const options = {
+    headingIdOverride: [
+      { level: 1, text: 'Corrected title', id: 'legacy-title' },
+      { level: 2, text: 'Corrected title', id: 'legacy-subtitle' },
+    ],
+  };
+  const file = await render(source, options);
+  assert.deepEqual(file.data.articleHeadings, [
+    { id: 'legacy-title', text: 'Corrected title', level: 1 },
+    { id: 'legacy-subtitle', text: 'Corrected title', level: 2 },
+    { id: 'independent-section', text: 'Independent section', level: 3 },
+    { id: 'independent-section-2', text: 'Independent section', level: 4 },
+  ]);
+  assert.match(String(file), /<h1 id="legacy-title" class="archive-heading">Corrected <strong>title<\/strong><\/h1>/);
+  assert.match(String(file), /<h2 id="legacy-subtitle" class="archive-heading">Corrected title<\/h2>/);
+});
+
+test('multiple overrides reject conflicting claims and invalid matches', async () => {
+  const source = '# First section\n\n## Second section\n\n## Third section\n\n## Third section';
+  const first = { level: 1, text: 'First section', id: 'legacy-first' };
+  const second = { level: 2, text: 'Second section', id: 'legacy-second' };
+  for (const [invalid, reason] of [
+    [{ ...first, id: 'other-first' }, /Duplicate heading ID override target/],
+    [{ ...second, id: first.id }, /Duplicate historical heading ID/],
+    [{ ...second, id: 'third-section' }, /conflicting heading ID override/],
+    [{ ...second, id: 'bad id' }, /Invalid or conflicting heading ID override/],
+    [{ ...second, text: 'Missing section' }, /found 0/],
+    [{ ...second, text: 'Third section' }, /found 2/],
+  ]) {
+    await assert.rejects(render(source, { headingIdOverride: [first, invalid] }), (error) => (
+      error instanceof HeadingIdOverrideError && reason.test(error.message)
+    ));
+  }
+});
+
+test('the Colossus article retains both historical IDs from the former duplicate H1s', async () => {
+  const { getCollectionEntry } = await import('../lib/utils/content.js');
+  const article = await getCollectionEntry('technologies', 'astralis-colossus-stations');
+  assert.ok(article);
+  assert.equal(article.redirectTo, null);
+  for (const [id, text] of [
+    ['astralis-colossus-stations', '🏰 COLOSSUS STATIONS — OVERVIEW'],
+    ['astralis-colossus-stations-2', '🏰 COLOSSUS STATIONS — FORTRESS ENGINEERING'],
+  ]) {
+    assert.deepEqual(article.headings.filter((heading) => heading.id === id), [{ id, text, level: 1 }]);
+    assert.equal(article.introduction.bodyHtml.split('id="' + id + '"').length - 1, 1);
+  }
+  assert.doesNotMatch(article.contentHtml, />🏰 ASTRALIS COLOSSUS STATIONS<\/h1>/);
+});
+
 test('the published Reltronland article keeps its legacy fragment for the corrected title', async () => {
   const { getCollectionEntry } = await import('../lib/utils/content.js');
   const article = await getCollectionEntry('factions', 'reltronland');
@@ -84,6 +136,12 @@ test('the published Reltronland article keeps its legacy fragment for the correc
   assert.equal((article.introduction.bodyHtml.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, 1);
   assert.match(article.contentHtml, new RegExp(`<h1 id="${id}"[^>]*>${title}</h1>`));
   assert.doesNotMatch(article.contentHtml, />Reltronland — The Manifestation of Astralis Pinnacle<\/h[1-4]>/);
+  const spendingId = 'illustrative-spending-tier-table-shares-not-yet-ratified-under-v6-5';
+  const spendingTitle = 'Illustrative Spending-Tier Table — NCCM Ratified Under V6.5';
+  assert.deepEqual(article.headings.filter((heading) => heading.id === spendingId), [{ id: spendingId, text: spendingTitle, level: 2 }]);
+  assert.equal(article.introduction.bodyHtml.split(`id="${spendingId}"`).length - 1, 1);
+  assert.match(article.introduction.bodyHtml, new RegExp(`<h2 id="${spendingId}"[^>]*>${spendingTitle}</h2>`));
+  assert.doesNotMatch(article.contentHtml, />Illustrative Spending-Tier Table — Shares Not Yet Ratified Under V6\.5<\/h2>/);
   assert.equal((await render(`# ${title}`)).data.articleHeadings[0].id, 'reltronland-a-rebellious-sovereign-state');
   const unaffected = await getCollectionEntry('factions', 'depcutland');
   assert.ok(unaffected);

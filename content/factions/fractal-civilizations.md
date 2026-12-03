@@ -19,8 +19,7 @@ The world of Asthortera is shaped by four dominant civilizational factions. Each
 
 ---
 
-## 🌟 Reltronland — *The Manifestation of Astralis Pinnacle*
-*(Current canon designation: **Reltronland — A Rebellious Sovereign State**; legacy heading retained for deep-link compatibility.)*
+## 🌟 Reltronland — *A Rebellious Sovereign State*
 - **Government Type:** Distributed Sovereign Node Governance (DSNG)
 - **Capital:** Reltralia  
 - **Philosophy:** Red Pill Realism, Self-discipline, Sentient Development  

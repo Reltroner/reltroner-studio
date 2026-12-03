@@ -18,10 +18,10 @@ tags:
 
 ---
 
-# 🏰 ASTRALIS COLOSSUS STATIONS  
+# 🏰 COLOSSUS STATIONS — OVERVIEW
 ## Void Fortress of Reltronland Space Command (RSC)
 
-*(Current functional designation: **Colossus Stations** — deep-space void fortresses operated by Reltronland Space Command. Legacy URL slug and section headings are retained for deep-link compatibility.)*
+*(Current functional designation: **Colossus Stations** — deep-space void fortresses operated by Reltronland Space Command.)*
 
 **Class:** Colossus Fortress
 **Operator:** Reltronland Space Command (RSC)  
@@ -281,7 +281,7 @@ Their purpose is not conquest, but the preservation of stability across interste
 
 ---
 
-# 🏰 ASTRALIS COLOSSUS STATIONS  
+# 🏰 COLOSSUS STATIONS — FORTRESS ENGINEERING
 ## Void-Phased Megastructure of Reltronland Space Command
 
 **Structure Class:** Colossus Fortress
@@ -478,7 +478,7 @@ Colossus exists as a defensive instrument within Reltronland Space Command’s s
 
 ---
 
-# 🏰 ASTRALIS COLOSSUS STRUCTURAL RESILIENCE DOCTRINE  
+# 🏰 COLOSSUS STRUCTURAL RESILIENCE DOCTRINE
 ## Seismic-Equivalent Stress Tolerance Standard
 
 **Doctrine Authority:** Reltronland Space Command (RSC)  
@@ -640,7 +640,7 @@ Colossus therefore stands as one of the most resilient defensive architectures e
 
 ---
 
-# 🏰 ASTRALIS COLOSSUS STRATEGIC DISTRIBUTION  
+# 🏰 COLOSSUS STRATEGIC DISTRIBUTION
 ## Reltronland Space Command Deployment Doctrine
 
 **Fleet Authority:** Reltronland Space Command (RSC)  
@@ -798,7 +798,7 @@ This scale of operation explains why the Colossus fleet has become one of the mo
 
 ---
 
-# 🏰 ASTRALIS COLOSSUS ATOMIC DIGITAL TWIN SYSTEM  
+# 🏰 COLOSSUS ATOMIC DIGITAL TWIN SYSTEM
 ## Supercluster-Scale Matter Mapping
 
 **System Authority:** Reltronland Space Command (RSC)  

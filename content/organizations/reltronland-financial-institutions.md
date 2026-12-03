@@ -1,6 +1,6 @@
 ---
 title: "💱 Reltronland Financial Ecosystem: Institutions Beyond Survival"
-description: "An overview of Reltronland's advanced financial institutions—AFRI, RIDA, SAVA, and CERA—designed to replace outdated models like IMF and World Bank through meritocratic consciousness, economic clarity, and sovereign AI governance."
+description: "An overview of Reltronland's advanced financial institutions—Reltronland Financial Resilience Institution, RIDA, SAVA, and CERA—designed to replace outdated models like IMF and World Bank through meritocratic consciousness, economic clarity, and sovereign AI governance."
 slug: "reltronland-financial-institutions"
 image: "/images/reltronland-financial-institutions.webp"
 author: "Rei Reltroner"
@@ -18,9 +18,7 @@ In the world of Reltronland, financial sovereignty is not a tool for dominance �
 
 ## 🏦 Key Financial Institutions
 
-### 1. **AFRI** — *Astralis Financial Resilience Institution*
-
-*(Current functional designation: **Reltronland Financial Resilience Institution**; legacy heading retained for deep-link compatibility.)*
+### 1. *Reltronland Financial Resilience Institution*
 
 * **Equivalent to:** IMF
 * **Mission:** To stabilize planetary economies not through austerity, but through consciousness-aligned clarity.

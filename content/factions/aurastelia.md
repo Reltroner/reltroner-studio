@@ -606,7 +606,7 @@ Two locations hold highest priority in this doctrine:
 - Site of purified merit through competition  
 - Platform to manifest spiritual excellence under sacred observation
 
-### B. **Reltronland** — The Soil of Astralis Manifestation  
+### B. **Reltronland** — An Independent Sovereign Peer
 - Modern aggregate apex sovereign peer, influenced by Astralis Pinnacle without requiring ideological subordination
 - Destination for Aurastelian experts, emissaries, and engineers under bilateral exchange
 - Region of dense public and independent node infrastructure where sovereign partners coordinate selectively

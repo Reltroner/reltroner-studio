@@ -13,6 +13,7 @@ import {
 import { ROOT_METADATA } from "@/lib/seo/metadata";
 import { getCommandPaletteEntries } from "@/lib/utils/content";
 import { getPublicContentIndex } from "@/lib/content/public-index";
+import { reltronlandReloadSpace } from "@/lib/content/reltronland-reload-space";
 import AssistantRoot from "@/components/assistant/AssistantRoot";
 import SiteFooter from "@/components/layout/SiteFooter";
 import CookieNotice from "@/components/privacy/CookieNotice";
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
+        <script>{reltronlandReloadSpace}</script>
 
         {/* Favicon compatibility */}
         <link rel="icon" href="/favicon.ico" />

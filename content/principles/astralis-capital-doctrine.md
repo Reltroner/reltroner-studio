@@ -95,7 +95,7 @@ To prevent hoarding and economic decay:
 
 ---
 
-## VI. Astralis-Informed Economic Agents
+## VI. Economic Stewardship and Review
 
 Every major system (RXS, Fiscal Grid, HRM Payroll, SDI Uplift Engine) is monitored by:
 

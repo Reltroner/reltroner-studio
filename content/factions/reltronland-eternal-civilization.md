@@ -17,7 +17,7 @@ tags:
   - Asthortera
 ---
 
-# 🌌 RELTRONLAND — THE ETERNAL CIVILIZATION OF ASTRALIS
+# 🌌 RELTRONLAND — LONG-HORIZON CONTINUITY
 
 ## An Existential Civilization Beyond the Limits of Time, Space, and Stagnation
 
@@ -593,7 +593,7 @@ The threat is becoming unnecessary.
 
 ---
 
-## Example: Astralis Researcher
+## Example: Researcher
 
 A researcher discovers that a promising breakthrough may unintentionally accelerate Nytherion infiltration.
 
@@ -601,9 +601,7 @@ The conflict becomes ethical rather than technical.
 
 ---
 
-## Example: Astralis Colossus Officer
-
-*(Current functional station designation: **Colossus Station**; legacy heading retained for deep-link compatibility.)*
+## Example: Colossus Officer
 
 An officer begins questioning whether the institution they serve still remembers its original purpose.
 

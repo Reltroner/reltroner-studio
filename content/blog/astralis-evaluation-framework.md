@@ -9,7 +9,7 @@ image: "/images/astralis-evaluation-banner.webp"
 
 ---
 
-# ⚖️ Astralis-Based Developer Evaluation Framework
+# ⚖️ Developer Evaluation Framework
 
 > _“We don’t just assess skills. We evaluate awareness, endurance, and the will to reject the Abyss.”_  
 > — Legacy Principle of Reltroner Studio
@@ -107,7 +107,7 @@ Each indicator is rated on a scale of `0 – 4`:
 
 ---
 
-## 🧠 Astralis Developer Ranking
+## 🧠 Developer Evaluation Tiers
 
 ### ⚫ Abyss Bound
 - **Score Range:** 0 – 12  

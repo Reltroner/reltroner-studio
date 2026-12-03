@@ -726,9 +726,7 @@ TDA is **not** installed as ordinary software. It is embedded as a **hyperdimens
 - **Function:**  
   Tactical, battle-space simulation and instant decision support, anchored in TDA’s hyperdimensional modeling.
 
-### 2.3 Station Layer — Astralis Colossus Stations
-
-*(Current functional designation: **Colossus Stations**; legacy heading retained for deep-link compatibility.)*
+### 2.3 Station Layer — Colossus Stations
 
 - **VLC Core Vaults**: large-scale **Void-Lattice Crystal** arrays.  
 - Centralized **MSRM (Multi-State Reality Matrix)** clusters.  
@@ -739,7 +737,7 @@ TDA is **not** installed as ordinary software. It is embedded as a **hyperdimens
 
 - Federated **T-Engine mesh**, governed by the **High Void Council** (CSV/GAF/ADS).  
 - **Function:**  
-  Policy arbitration, **Astralis Protocol** enforcement, inter-fleet orchestration, and doctrinal decision-making.
+  Policy arbitration, **RSC strategic protocol** enforcement, inter-fleet orchestration, and doctrinal decision-making.
 
 > **Dataflow overview:**  
 > Probe DAM → local T-Engine on probe (pre-filter) → entangled uplink → ship-level HPC (tactical layer) → station MSRM (deep storage & long sim) → RSC Nexus (strategic concordance).
@@ -1130,9 +1128,9 @@ In the spirit of Astralis doctrine:
 ---
 
 # 📘 Technical Chapter — **“TDA & Multireality Operations Protocol”**  
-### *RSC Internal Technical Manual — Astralis Clearance ∆–6 and Above*
+### *RSC Internal Technical Manual — Strategic Clearance ∆–6 and Above*
 
-Internal RSC technical chapter defining the Twin Digital Atom (TDA) multireality framework, operators, command syntax, safety checklists, and failure responses for Astralis Clearance ∆–6 and above. This chapter is designed as a **formal, internally consistent, and military-technical** reference for **Reltronland Space Command (RSC)**.
+Internal RSC technical chapter defining the Twin Digital Atom (TDA) multireality framework, operators, command syntax, safety checklists, and failure responses for Strategic Clearance ∆–6 and above. This chapter is designed as a **formal, internally consistent, and military-technical** reference for **Reltronland Space Command (RSC)**.
 
 It covers:
 
@@ -1346,7 +1344,7 @@ AUTH: ∆–6 ADS
 ```
 
 Collapses layer (L_4) due to instability or confirmed Abyssal intrusion.
-Requires **Astralis Clearance ∆–6** (ADS or equivalent).
+Requires **Strategic Clearance ∆–6** (ADS or equivalent).
 
 ---
 
@@ -1537,7 +1535,7 @@ Foundational Astralis Codex legislation defining Reltronland’s sovereignty, ri
 
 ### *(Astralis Codex Chapter IV — Sovereignty Across Layers)*
 
-**Issued under:** Astralis Sovereignty Protocol ∆–8  
+**Issuing authority cited by the Codex:** Astralis Sovereignty Protocol ∆–8\
 **Ratified by:** RSC High Void Council & Reltronland Constitutional Nexus  
 
 ---

@@ -12,9 +12,7 @@ canonicalStatus: "Apex-state legal architecture canon"
 
 # ⚖️ Reltronland’s Three-Layer Legal Architecture
 
-## Public Law, National Strategic Law, and Astralis Preservation Law
-
-*(Current functional designation for Layer 3: **Existential Preservation Law**, formerly titled Existential Preservation Law in earlier canon records. Existing section headings are retained for deep-link compatibility.)*
+## Public Law, National Strategic Law, and Existential Preservation Law
 
 > **“Public law preserves society. Strategic law preserves sovereignty. Existential Preservation Law preserves existence.”**
 > — Professor Altair, classified lecture on Reltronian state architecture
@@ -362,9 +360,7 @@ It means that Reltronland accepts that sovereign systems can produce conflicting
 
 ---
 
-# V. Layer 3 — Astralis Preservation Law
-
-*(Functional designation: **Existential Preservation Law**. Legacy heading retained for deep-link compatibility.)*
+# V. Layer 3 — Existential Preservation Law
 
 ## 1. Definition
 
@@ -999,7 +995,7 @@ Reltronland’s citizens may describe an event differently depending on access l
 
 > “A high-value fugitive and a hostile-system specialist were transferred into controlled research custody.”
 
-## Astralis Authority Understanding
+## Existential Preservation Perspective
 
 > “Two necessary cognitive assets were removed from compromised jurisdictions before Nytherion could absorb, silence, or redirect them.”
 

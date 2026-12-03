@@ -701,9 +701,7 @@ This layer governs classified national-security activity, including:
 
 Strategic law preserves the state and its critical systems.
 
-## Layer Three — Astralis Preservation Law
-
-*(Current functional designation: **Existential Preservation Law**; legacy heading retained for deep-link compatibility.)*
+## Layer Three — Existential Preservation Law
 
 This is the highest and most restricted legal layer.
 

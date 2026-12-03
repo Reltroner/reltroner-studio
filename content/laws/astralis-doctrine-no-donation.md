@@ -13,7 +13,7 @@ tags: [astralis, doctrine, redpill, donation, policy]
 
 ---
 
-# 🟥 Astralis Doctrine: The No Donation Policy
+# 🟥 The Temple’s No Donation Policy
 
 The **Astralis Pinnacle** stands not as a place to receive, but as a monument to _absolute internal awakening_.
 

@@ -27,7 +27,7 @@ export function articleMarkdownHtml(
     slugify: (text: string) => string;
     title?: string;
     mediaPlaceholders?: string[];
-    headingIdOverride?: HeadingIdOverride;
+    headingIdOverride?: HeadingIdOverride | HeadingIdOverride[];
   },
 ) {
   this.compiler = (tree, file) => {
@@ -38,7 +38,8 @@ export function articleMarkdownHtml(
     const counts = new Map<string, number>();
     const used = new Set<string>();
     const headings: ContentHeading[] = [];
-    const overrideMatches: { node: Element; heading: ContentHeading }[] = [];
+    const overrides = Array.isArray(headingIdOverride) ? headingIdOverride : headingIdOverride ? [headingIdOverride] : [];
+    const overrideCandidates: { node: Element; heading: ContentHeading }[] = [];
 
     const visit = (node: HtmlNodes): void => {
       if (node.type === "element" && ["h1", "h2", "h3", "h4"].includes(node.tagName)) {
@@ -54,8 +55,8 @@ export function articleMarkdownHtml(
           node.properties.className = ["archive-heading"];
           const heading = { id, text, level: Number(node.tagName.slice(1)) };
           headings.push(heading);
-          if (headingIdOverride?.text === text && headingIdOverride.level === heading.level) {
-            overrideMatches.push({ node, heading });
+          if (overrides.some((override) => override.text === text && override.level === heading.level)) {
+            overrideCandidates.push({ node, heading });
           }
         }
       }
@@ -63,15 +64,25 @@ export function articleMarkdownHtml(
     };
     visit(safeTree);
     // Generate every regular ID first so the override cannot shift unrelated suffixes.
-    if (headingIdOverride) {
-      const { id, level, text } = headingIdOverride;
-      if (overrideMatches.length !== 1) {
-        throw new HeadingIdOverrideError(`Expected one h${level} heading matching "${text}" for "${id}", found ${overrideMatches.length}`);
+    const claimedHeadings = new Set<ContentHeading>();
+    const claimedIds = new Set<string>();
+    for (const { id, level, text } of overrides) {
+      const matches = overrideCandidates.filter(({ heading }) => heading.level === level && heading.text === text);
+      if (matches.length !== 1) {
+        throw new HeadingIdOverrideError(`Expected one h${level} heading matching "${text}" for "${id}", found ${matches.length}`);
       }
-      const [{ node, heading }] = overrideMatches;
+      const [{ node, heading }] = matches;
+      if (claimedHeadings.has(heading)) {
+        throw new HeadingIdOverrideError(`Duplicate heading ID override target h${level} "${text}"`);
+      }
+      if (claimedIds.has(id)) {
+        throw new HeadingIdOverrideError(`Duplicate historical heading ID "${id}"`);
+      }
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || (id !== heading.id && used.has(id))) {
         throw new HeadingIdOverrideError(`Invalid or conflicting heading ID override "${id}"`);
       }
+      claimedHeadings.add(heading);
+      claimedIds.add(id);
       node.properties.id = id;
       heading.id = id;
     }

@@ -994,7 +994,7 @@ For context, the current national accounting anchors are:
 - **Universal access:** housing, transportation, education, healthcare, clothing support, nutrition support, and AI-managed civic services
 - **Financial structure:** significant wealth held in digital assets, sovereign royalties, and trust-fund mechanisms rather than daily cash spending
 
-## Illustrative Spending-Tier Table — Shares Not Yet Ratified Under V6.5
+## Illustrative Spending-Tier Table — NCCM Ratified Under V6.5
 
 | Tier | Daily Expenditure | Population Share | Structural Meaning |
 |---|---:|---:|---|
@@ -1548,7 +1548,7 @@ This produces:
 
 ---
 
-## 16.12 Astralis Doctrine
+## 16.12 RSC Decision Principles
 
 Within RSC, Astralis represents:
 
@@ -1584,9 +1584,7 @@ Astralis doctrine requires both.
 
 ## 16.13 RSC Command Architecture
 
-### Astralis Sovereign Executor
-
-*(Current functional title: **Sovereign Strategic Executor**; legacy heading retained for deep-link compatibility.)*
+### Sovereign Strategic Executor
 
 **Rank Code:** ∆-0  
 **Current holder:** Reyvin Castor
@@ -1613,7 +1611,7 @@ Responsibilities:
 | **∆-4** | Director of Strategic Defense Systems | Defense technology, shields, weapons safety, modernization |
 | **∆-5** | Void Relations Chancellor | Diplomacy, treaties, strategic liaison |
 
-### Astralis Clearance
+### RSC Strategic Clearance
 
 | Level | Authority |
 |---:|---|
@@ -1703,9 +1701,7 @@ Its strategic revenue system includes:
 - approved defense services;
 - civilian technology applications.
 
-### Astralis Bonds
-
-*(Current functional instrument name: **Sovereign Strategic Bonds**; legacy heading retained for deep-link compatibility.)*
+### Sovereign Strategic Bonds
 
 Long-duration strategic instruments used for:
 
@@ -1847,9 +1843,7 @@ Civilian coordination, evacuation, infrastructure continuity, personnel systems,
 - Weapons: Void-Tipped Pulse Lasers, Mirage Splitter Decoys
 - FTL: Micro-jump hyperspace burst
 
-### Astralis Colossus Stations
-
-*(Current functional designation: **Colossus Stations**; legacy heading retained for deep-link compatibility.)*
+### Colossus Stations
 
 **Asset Code:** AC-STX  
 **Role:** Orbital command fortress and strategic citadel.
