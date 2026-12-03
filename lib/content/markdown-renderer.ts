@@ -1,12 +1,16 @@
 import { toHast } from "mdast-util-to-hast";
 import { sanitize } from "hast-util-sanitize";
 import { toHtml } from "hast-util-to-html";
-import type { Nodes as HtmlNodes } from "hast";
+import type { Element, Nodes as HtmlNodes } from "hast";
 import type { Root as MarkdownRoot } from "mdast";
 import type { Processor } from "unified";
 import type { ContentHeading } from "@/types/content";
 import { markdownHtmlOptions } from "@/lib/security/markdown-rendering";
 import { annotateEditorialLead, composeArticleIntroduction } from "@/lib/content/editorial-typography";
+
+type HeadingIdOverride = { text: string; level: 1 | 2 | 3 | 4; id: string };
+
+export class HeadingIdOverrideError extends Error {}
 
 function headingText(node: HtmlNodes): string {
   if (node.type === "text") return node.value;
@@ -15,11 +19,16 @@ function headingText(node: HtmlNodes): string {
 
 /** The existing remark-html pipeline, with heading decoration on the safe HAST
  * tree instead of rewriting serialized heading tags. Parser depth is preserved.
- * Only generated IDs/classes are added after the unchanged security sanitizer.
+ * IDs/classes are added after the unchanged security sanitizer.
  */
 export function articleMarkdownHtml(
   this: Processor<undefined, undefined, undefined, MarkdownRoot, string>,
-  { slugify, title, mediaPlaceholders = [] }: { slugify: (text: string) => string; title?: string; mediaPlaceholders?: string[] },
+  { slugify, title, mediaPlaceholders = [], headingIdOverride }: {
+    slugify: (text: string) => string;
+    title?: string;
+    mediaPlaceholders?: string[];
+    headingIdOverride?: HeadingIdOverride | HeadingIdOverride[];
+  },
 ) {
   this.compiler = (tree, file) => {
     const schema = markdownHtmlOptions.sanitize;
@@ -29,6 +38,8 @@ export function articleMarkdownHtml(
     const counts = new Map<string, number>();
     const used = new Set<string>();
     const headings: ContentHeading[] = [];
+    const overrides = Array.isArray(headingIdOverride) ? headingIdOverride : headingIdOverride ? [headingIdOverride] : [];
+    const overrideCandidates: { node: Element; heading: ContentHeading }[] = [];
 
     const visit = (node: HtmlNodes): void => {
       if (node.type === "element" && ["h1", "h2", "h3", "h4"].includes(node.tagName)) {
@@ -42,12 +53,39 @@ export function articleMarkdownHtml(
           used.add(id);
           node.properties.id = id;
           node.properties.className = ["archive-heading"];
-          headings.push({ id, text, level: Number(node.tagName.slice(1)) });
+          const heading = { id, text, level: Number(node.tagName.slice(1)) };
+          headings.push(heading);
+          if (overrides.some((override) => override.text === text && override.level === heading.level)) {
+            overrideCandidates.push({ node, heading });
+          }
         }
       }
       if ("children" in node) node.children.forEach(visit);
     };
     visit(safeTree);
+    // Generate every regular ID first so the override cannot shift unrelated suffixes.
+    const claimedHeadings = new Set<ContentHeading>();
+    const claimedIds = new Set<string>();
+    for (const { id, level, text } of overrides) {
+      const matches = overrideCandidates.filter(({ heading }) => heading.level === level && heading.text === text);
+      if (matches.length !== 1) {
+        throw new HeadingIdOverrideError(`Expected one h${level} heading matching "${text}" for "${id}", found ${matches.length}`);
+      }
+      const [{ node, heading }] = matches;
+      if (claimedHeadings.has(heading)) {
+        throw new HeadingIdOverrideError(`Duplicate heading ID override target h${level} "${text}"`);
+      }
+      if (claimedIds.has(id)) {
+        throw new HeadingIdOverrideError(`Duplicate historical heading ID "${id}"`);
+      }
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || (id !== heading.id && used.has(id))) {
+        throw new HeadingIdOverrideError(`Invalid or conflicting heading ID override "${id}"`);
+      }
+      claimedHeadings.add(heading);
+      claimedIds.add(id);
+      node.properties.id = id;
+      heading.id = id;
+    }
     file.data.articleHeadings = headings;
     // Introduction boundaries belong to the sanitized document tree, not a
     // regex over serialized HTML that can backtrack through later sections.
