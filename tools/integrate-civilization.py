@@ -1,0 +1,343 @@
+"""Verify the owner package and project one lossless English source ledger."""
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+from decimal import Decimal, localcontext
+from pathlib import Path
+
+
+DATASET_ID = 'RELTRONLAND-INTEGRATED-CHAT-DATASET-20261205-V1.2.0'
+DATASET_SHA = '78fd275d4e2216d9947de51cda05cf5b0417639f2bbb74490d7ba6b1f14769e9'
+DOMAINS = dict(zip(
+    ('Governance & Diplomacy', 'Species & Ancestry', 'Spatial 3D', 'Economy', 'Structure',
+     'Mobility', 'Energy', 'Resources & Environment', 'Connectivity', 'Resilience', 'Security',
+     'Worlds', 'History', 'Methodology'),
+    ('governance', 'species', 'spatial', 'economy', 'structure', 'mobility', 'energy', 'resources',
+     'connectivity', 'resilience', 'security', 'worlds', 'history', 'methodology'),
+))
+SOURCE_DESCRIPTIONS = {
+    'chat.v01_v04': 'Early RVCM conversation and detailed V0.4 summary',
+    'chat.v05_partial': 'Early RVCM V0.5–V0.5.2 discussion, with only aggregate figures recovered',
+    'chat.aviation': 'Extended RVCM V0.5.2 airfields, DSNG, RSC, water and energy',
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def unique_object(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), 'Duplicate JSON field')
+    return result
+
+
+class NumericToken(str):
+    """A source number kept as its original JSON lexeme, even above JS safe integer range."""
+
+
+def verify_package(root):
+    files = {}
+    for line in (root / 'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines():
+        entry = re.fullmatch(r'([a-f0-9]{64})  ([\w./-]+)', line, flags=re.ASCII)
+        require(entry is not None, 'Invalid checksum entry')
+        expected, name = entry.groups()
+        file = (root / name).resolve()
+        require(root in file.parents and file.is_file() and file == root / name and name not in files,
+                f'Unconfined or duplicate input: {name}')
+        require(digest(file.read_bytes()) == expected, f'Checksum mismatch: {name}')
+        files[name] = expected
+    require(len(files) == 129 and files.get('dataset.json') == DATASET_SHA, 'Unknown dataset package')
+    actual = {file.relative_to(root).as_posix() for file in root.rglob('*') if file.is_file()}
+    require(actual == set(files) | {'SHA256SUMS.txt'}, 'Package file inventory mismatch')
+    raw = (root / 'dataset.json').read_text(encoding='utf-8')
+    standard = json.loads(raw, object_pairs_hook=unique_object)
+    for name, rows in standard['tables'].items():
+        fields = list(dict.fromkeys(key for row in rows for key in row))
+        with (root / 'tables' / f'{name}.csv').open(encoding='utf-8-sig', newline='') as file:
+            reader = csv.DictReader(file)
+            require(reader.fieldnames == fields, f'CSV columns differ: {name}')
+            require(list(reader) == [
+                {key: '' if row.get(key) is None else str(row[key]) for key in fields} for row in rows
+            ], f'CSV rows differ: {name}')
+    return json.loads(raw, parse_int=NumericToken, parse_float=NumericToken, object_pairs_hook=unique_object), files
+
+
+def routing(spec, appendix, row_pattern):
+    section = spec.split(f'## Appendix {appendix} ', 1)[1].split('\n## Appendix ', 1)[0]
+    result = {}
+    domain = None
+    for line in section.splitlines():
+        if line.startswith('### '):
+            title = re.sub(r'^[A-Z]\.\d+ ', '', line[4:].split(' — ', 1)[0])
+            domain = DOMAINS[title]
+        match = re.fullmatch(row_pattern, line)
+        if match:
+            identity, submodel, check = match.groups()
+            require(domain and identity not in result, f'Duplicate or unrouted source identity: {identity}')
+            result[identity] = (domain, submodel, check)
+    return result
+
+
+def verify_recorded_operands(rows):
+    ids = set()
+    for row in rows:
+        identifier = row['id']
+        require(identifier not in ids, f'Duplicate validation ID: {identifier}')
+        ids.add(identifier)
+        computed, expected, relative = (Decimal(row[key]) for key in ('computed', 'expected', 'relative_tolerance'))
+        absolute = relative if abs(expected) >= 1 else Decimal('1e-12')
+        require(relative >= 0 and abs(computed - expected) <= max(absolute, relative * max(abs(computed), abs(expected))),
+                f'Recorded operands disagree: {identifier}')
+    return len(ids)
+
+
+def conditional_receipt(tables, metrics, *, target_id, unit, model_version, period, formula_id, expression,
+                        result, inputs, dependencies, checks, engineering_limit):
+    index, row = metrics[target_id]
+    require(row['status'] == 'DISCOVERY' and row['unit'] == unit and isinstance(row['value'], NumericToken)
+            and Decimal(row['value']) == result, f'Invalid conditional result: {target_id}')
+    formula_index, formula = next((i, entry) for i, entry in enumerate(tables['formula_registry'])
+                                  if entry['formula_id'] == formula_id)
+    require(formula['unit'] == unit and formula['expression'] == expression, f'Source formula changed: {formula_id}')
+    require(any(f"{entry['model_id']} {entry['version']}" == model_version and entry['status'] == 'RATIFIED'
+                for entry in tables['models']), f'Model version lacks source authority: {model_version}')
+    receipt = {
+        'authorization_id': 'RS-IC-MATH-RAT-001', 'source_dataset_id': DATASET_ID,
+        'source_dataset_sha256': DATASET_SHA, 'metric_id': target_id, 'model_version': model_version,
+        'source_pointer': f'/tables/metrics/{index}/value', 'source_status': row['status'],
+        'effective_status': 'DERIVED_RATIFIED', 'value_kind': 'CONDITIONAL_DESIGN', 'unit': unit,
+        'decimal_result': str(result.normalize()), 'period': period, 'formula_id': formula_id,
+        'formula_pointer': f'/tables/formula_registry/{formula_index}', 'inputs': inputs,
+        'dependency_pointers': dependencies, 'checks': checks, 'engineering_limit': engineering_limit,
+    }
+    receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
+    return receipt
+
+
+def verify_monitoring_traffic(tables, metrics, metric):
+    nodes, node_pointer = metric('RPDIN.monitoring_nodes', 'node', 'RATIFIED')
+    rate, rate_pointer = metric('RPDIN.raw_node_bps', 'bit/s/node', 'DISCOVERY')
+    fraction, fraction_pointer = metric('RPDIN.forwarded_fraction', 'fraction', 'DISCOVERY')
+    require(nodes == nodes.to_integral_value() and nodes > 0
+            and rate == Decimal('1e10') and fraction == Decimal('0.01'), 'Monitoring traffic premises changed')
+    raw, raw_pointer = metric('RPDIN.raw_bps', 'bit/s', 'DISCOVERY')
+    require(nodes * rate == raw, 'Monitoring raw traffic does not reconcile')
+    forwarded = raw * fraction
+    zones = tables['environmental_monitoring']
+    require(len({row['zone'] for row in zones}) == len(zones) and
+            sum(Decimal(row['nodes']) for row in zones) == nodes, 'Monitoring node inventory does not reconcile')
+    for row in zones:
+        zone_nodes = Decimal(row['nodes'])
+        require(zone_nodes >= 0 and zone_nodes == zone_nodes.to_integral_value()
+                and zone_nodes * rate == Decimal(row['raw_bps'])
+                and zone_nodes * rate * fraction == Decimal(row['forwarded_bps']),
+                f"Monitoring traffic does not reconcile for {row['zone']}")
+    network_rows = tables['network_backbone_reconciliation']
+    network = {row['component']: Decimal(row['bps']) for row in network_rows}
+    require(len(network) == len(network_rows), 'Duplicate backbone accounting component')
+    required = sum(network[key] for key in ('base_busy_hour', 'CCTV_metadata', 'cyber_telemetry')) + forwarded
+    capacity, _ = metric('RGTNM.single_backbone_capacity', 'bit/s', 'DERIVED_RATIFIED')
+    recorded_required, _ = metric('RGTNM.single_required_with_RPDIN', 'bit/s', 'DISCOVERY')
+    # The input records store modeled network totals as binary doubles. One ULP at
+    # the recorded 6.3e19 bit/s magnitude is 8192 bit/s.
+    require(network['RPDIN_telemetry'] == forwarded and network['provisioned_single'] == capacity
+            and network['required_single'] == recorded_required
+            and abs(required - network['required_single']) <= Decimal(8192) and required <= capacity,
+            'Forwarded monitoring traffic does not reconcile with the single-path design budget')
+    common = {
+        'unit': 'bit/s', 'model_version': 'RPDIN V0.2', 'period': 'per second at continuous modeled traffic rates',
+        'formula_id': 'F78', 'expression': 'nodes*1e10;raw*.01',
+        'engineering_limit': 'Modeled rates and screening-only backbone capacity. No measured traffic, rollout, or failover performance was verified.',
+    }
+    return [
+        conditional_receipt(tables, metrics, target_id='RPDIN.raw_bps', result=nodes * rate,
+                            inputs={'nodes': str(nodes), 'raw_bit_per_second_per_node': str(rate)},
+                            dependencies=[node_pointer, rate_pointer],
+                            checks=['decimal-equality', 'node-count-times-rate', 'zone-node-and-traffic-closure'], **common),
+        conditional_receipt(tables, metrics, target_id='RPDIN.forwarded_bps', result=forwarded,
+                            inputs={'raw_bit_per_second': str(raw), 'forwarded_fraction': str(fraction)},
+                            dependencies=[raw_pointer, fraction_pointer],
+                            checks=['decimal-equality', 'forwarded-fraction', 'zone-node-and-traffic-closure',
+                                    'single-backbone-path-budget'], **common),
+    ]
+
+
+def independent_checks(tables, metrics, nccm):
+    def metric(identifier, unit, status=None):
+        index, row = metrics[identifier]
+        require(row['unit'] == unit and isinstance(row['value'], NumericToken), f'Invalid operand: {identifier}')
+        require(status is None or row['status'] == status, f'Unexpected authority: {identifier}')
+        return Decimal(row['value']), f'/tables/metrics/{index}/value'
+
+    residents, _ = metric('BASE.population_actual', 'person', 'CANON_BASELINE')
+    nccm_row = next(row for row in nccm['countries_14'] if row['name'] == 'Reltronland')
+    require(residents == Decimal(str(nccm_row['population_billion'])) * 10**9, 'NCCM resident scope conflict')
+    require(sum(Decimal(row['actual_people']) for row in tables['habitats']) == residents and
+            sum(Decimal(row['share']) for row in tables['habitats']) == 1, 'Habitat resident closure failed')
+
+    load, _ = metric('RNESM_V02.domestic_actual', 'PW', 'DISCOVERY')
+    sectors = tables['energy_demand']
+    require({row['sector'] for row in sectors} == {'general', 'food', 'material', 'airfield', 'water',
+            'aerospace_RSC', 'thermal_resilience'} and len(sectors) == 7, 'Energy sector identities changed')
+    sector_total = sum(Decimal(row['actual_PW']) for row in sectors)
+    require(abs(sector_total - load) <= Decimal('1e-13'), 'RNESM sector demand closure failed')
+    mix = tables['generation_mix']
+    require(sum(Decimal(row['share']) for row in mix) == 1, 'Generation shares fail closure')
+    supply, _ = metric('RNESM_V02.gross_available', 'PW', 'DISCOVERY')
+    require(all(abs(supply * Decimal(row['share']) - Decimal(row['available_gross_PW'])) <= Decimal('1e-13')
+                for row in mix), 'Generation share fails gross available capacity reconciliation')
+
+    peak, _ = metric('RTECM.peak_generation_gross', 'PW', 'DISCOVERY')
+    nameplate, _ = metric('RNESM_V02.nameplate', 'PW', 'DISCOVERY')
+    firm_gate = next(row for row in tables['engineering_gate_status'] if row['gate'] == 'firm_peak_generation')
+    require(supply < peak <= nameplate and firm_gate['result'] == 'OPEN', 'Firm peak screening scope changed')
+
+    recovery_fraction, _ = metric('RTECM.recovery_fraction', 'fraction', 'RATIFIED')
+    for row in tables['thermal_heat_balance']:
+        def read(key):
+            require(isinstance(row[key], NumericToken), f'Missing heat operand: {key}')
+            return Decimal(row[key])
+
+        heat = read('modeled_heat_PW')
+        losses = sum(read(key) for key in ('antimatter_conversion_heat_PW', 'fusion_conversion_heat_PW', 'delivery_heat_PW'))
+        require(abs(heat - read('domestic_PW') - losses) <= Decimal('1e-12'), 'Modeled thermal load does not close')
+        require(abs(heat - read('direct_PW') - read('offplanet_PW')) <= Decimal('1e-12'), 'Thermal rejection does not close')
+        require(abs(heat * recovery_fraction - read('recovery_internal_PW')) <= Decimal('1e-12'), 'Internal heat recovery does not close')
+        require(abs(heat * 365 * 24 * 1000 - read('annual_heat_TWh')) <= Decimal('1e-6'), 'Annual thermal flow does not close')
+        if row['cooling_total_PW'] is not None:
+            cooling = sum(read(key) for key in ('heat_pump_PW', 'VTTB_PW', 'auxiliary_PW'))
+            require(abs(cooling - read('cooling_total_PW')) <= Decimal('1e-12') and
+                    abs(cooling + read('cooling_remaining_PW') - read('cooling_allowance_PW')) <= Decimal('1e-12'),
+                    'Cooling power allowance does not close')
+
+    main_modules, _ = metric('ROTRN.main_peak_modules', 'module', 'RATIFIED')
+    emergency_modules, _ = metric('ROTRN.emergency_modules', 'module', 'DISCOVERY')
+    total_modules, _ = metric('ROTRN.total_modules', 'module', 'DISCOVERY')
+    module_area, _ = metric('ROTRN.emitting_area_module', 'km2', 'DISCOVERY')
+    emitting_area, _ = metric('ROTRN.total_emitting_area', 'km2', 'DISCOVERY')
+    panel_intensity, _ = metric('ROTRN.material_intensity', 'kg/m2_emitting', 'RATIFIED')
+    panel_material, _ = metric('ROTRN.total_material', 'tonne', 'DISCOVERY')
+    require(main_modules + emergency_modules == total_modules and total_modules * module_area == emitting_area and
+            emitting_area * 10**6 * panel_intensity / 1000 == panel_material, 'Orbital panel geometry or material totals do not close')
+
+    power, power_pointer = metric('RPDIN.routine_power', 'PW', 'RATIFIED')
+    days, days_pointer = metric('BASE.civil_year', 'day', 'CANON_BASELINE')
+    target, target_pointer = metric('RPDIN.annual_energy', 'TWh/year', 'DISCOVERY')
+    formula_index = next(i for i, row in enumerate(tables['formula_registry'])
+                         if row['model'] == 'RNESM' and row['output'] == 'routine RPDIN energy')
+    formula = tables['formula_registry'][formula_index]
+    require(formula['expression'] == '0.025*8760*1000', 'RPDIN source formula changed')
+    require(any(row['model_id'] == 'RPDIN' and row['version'] == 'V0.2' and row['status'] == 'RATIFIED'
+                for row in tables['models']), 'RPDIN model version lacks source authority')
+    annual = power * days * 24 * 1000
+    require(power == Decimal('0.025') and days == 365 and target == annual, 'RPDIN annual energy consistency failed')
+    telecom, _ = metric('RNESM_V02.telecom_in_general', 'PW', 'DISCOVERY')
+    general = next(row for row in sectors if row['sector'] == 'general')
+    require(power + telecom <= Decimal(general['actual_PW']), 'Nested allowances exceed general demand')
+    receipt = {
+        'authorization_id': 'RS-IC-MATH-RAT-001', 'source_dataset_id': DATASET_ID,
+        'source_dataset_sha256': DATASET_SHA,
+        'metric_id': 'RPDIN.annual_energy', 'model_version': 'RPDIN V0.2', 'source_pointer': target_pointer,
+        'source_status': 'DISCOVERY', 'effective_status': 'DERIVED_RATIFIED',
+        'value_kind': 'CONDITIONAL_DESIGN', 'unit': 'TWh/year', 'decimal_result': str(annual.normalize()),
+        'period': 'one 365-day civil year at continuous routine allocation',
+        'formula_id': formula['formula_id'], 'formula_pointer': f'/tables/formula_registry/{formula_index}',
+        'inputs': {'routine_PW': str(power), 'civil_days': str(days), 'hours_per_day': '24', 'TWh_per_PWh': '1000'},
+        'dependency_pointers': [power_pointer, days_pointer],
+        'checks': ['decimal-equality', 'power-times-duration', 'civil-calendar', 'model-version', 'nested-general-allowance'],
+        'engineering_limit': 'Continuous allocation assumption. No measured usage or extra generation was verified.',
+    }
+    receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
+    return [receipt, *verify_monitoring_traffic(tables, metrics, metric)]
+
+
+def project(package, spec, nccm):
+    source, files = verify_package(package)
+    require(source['metadata']['dataset_id'] == DATASET_ID, 'Dataset identity mismatch')
+    tables = source['tables']
+    table_routes = routing(spec, 'A', r'\| `([^`]+)` \| `([^`]+)` \| (\d+) \|')
+    metric_routes = routing(spec, 'B', r'\| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \|')
+    metrics = {row['id']: (index, row) for index, row in enumerate(tables['metrics'])}
+    require(len(table_routes) == 122 and set(table_routes) == set(tables), 'Table routing coverage failed')
+    require(len(metrics) == len(tables['metrics']) == len(metric_routes) == 530 and set(metrics) == set(metric_routes),
+            'Metric coverage or uniqueness failed')
+    require(all(row['status'] == metric_routes[mid][2] for mid, (_, row) in metrics.items()), 'Metric source status changed')
+    counts = {name: len(rows) for name, rows in tables.items()}
+    require(sum(counts.values()) == 1886 and all(counts[name] == int(route[2]) == int(source['table_counts'][name])
+            for name, route in table_routes.items()), 'Source record coverage failed')
+    registry_counts = {'models': 61, 'unrecovered_detail_registry': 25, 'engineering_gate_status': 7,
+                       'formula_registry': 86, 'ratifications': 61, 'dependency_graph': 37, 'invariants': 39,
+                       'sources': 32, 'validation': 166, 'open_issues': 45}
+    require(all(counts.get(name) == count for name, count in registry_counts.items()), 'A source registry is incomplete')
+
+    source_ids = {row['id'] for row in tables['sources']}
+    require(len(source_ids) == counts['sources'], 'Duplicate source ID')
+    require(all(row.get('source_id') in source_ids for rows in tables.values() for row in rows if row.get('source_id')),
+            'An input provenance reference is unresolved')
+    validation = verify_recorded_operands(tables['validation'])
+    ratifications = independent_checks(tables, metrics, nccm)
+    for row in tables['sources']:
+        if row['id'] in SOURCE_DESCRIPTIONS:
+            row['description'] = SOURCE_DESCRIPTIONS[row['id']]
+    source['metadata']['language'] = 'en'
+    return {
+        'schema_version': 'reltroner-civilization-source.v1', 'country_id': 'reltronland',
+        'source': {'dataset_id': DATASET_ID, 'dataset_sha256': DATASET_SHA, 'file_sha256': files,
+                   'original_language': 'id/en', 'source_owner': 'Reltroner/reltroner-studio'},
+        'metadata': source['metadata'],
+        'tables': {name: {'domain': table_routes[name][0], 'submodel': table_routes[name][1], 'rows': rows}
+                   for name, rows in tables.items()},
+        'metric_routes': {mid: {'domain': route[0], 'submodel': route[1]} for mid, route in metric_routes.items()},
+        'validation': {'verified_recorded_operand_pairs': validation, 'independent_checks': [
+            'reltronland-nccm-residents', 'habitat-resident-closure', 'rnesm-sector-sum', 'rnesm-generation-share-closure',
+            'firm-peak-gap', 'thermal-load-rejection-and-recovery-closure', 'orbital-panel-module-area-material-identities',
+            'monitoring-zone-traffic-and-backbone-budget',
+        ]},
+        'ratification_events': ratifications,
+    }
+
+
+def encode(value):
+    if isinstance(value, NumericToken):
+        return {'decimal': str(value)}
+    if isinstance(value, list):
+        return [encode(item) for item in value]
+    if isinstance(value, dict):
+        return {key: encode(item) for key, item in value.items()}
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('package', type=Path)
+    parser.add_argument('specification', type=Path)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--output', type=Path, help='Write a new verification copy instead of the default ledger')
+    args = parser.parse_args()
+    data = Path(__file__).resolve().parents[1] / 'data' / 'asthortera'
+    nccm = json.loads((data / 'nccm-v6-active-cross-domain.json').read_text(encoding='utf-8'))
+    with localcontext() as ctx:
+        ctx.prec = 60
+        result = project(args.package.resolve(), args.specification.read_text(encoding='utf-8'), nccm)
+    output = args.output or data / 'reltronland-civilization-v1.2.0.json'
+    raw = (json.dumps(encode(result), ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf-8')
+    if args.check:
+        require(output.read_bytes() == raw, 'Tracked source ledger differs from verified projection')
+    else:
+        with output.open('xb') as stream:
+            stream.write(raw)
+    print(json.dumps({'tables': len(result['tables']), 'metrics': len(result['metric_routes']),
+                      'sha256': digest(raw), 'ratifications': result['ratification_events']}))
+
+
+if __name__ == '__main__':
+    main()
