@@ -1,4 +1,4 @@
-"""Independent regression fixtures for conditional RPDIN traffic ratification."""
+"""Independent regression fixtures for conditional civilization calculations."""
 
 import importlib.util
 import unittest
@@ -86,6 +86,70 @@ class MonitoringTrafficTest(unittest.TestCase):
         formula['expression'] = expression
         self.tables['models'].clear()
         with self.assertRaisesRegex(ValueError, 'Model version lacks source authority'):
+            self.generate()
+
+
+class ContinuityReservesTest(unittest.TestCase):
+    def setUp(self):
+        inputs = {
+            'BASE.population_actual': ('500000000', 'person', 'CANON_BASELINE'),
+            'BASE.population_design': ('1000000000', 'person', 'RATIFIED'),
+            'RCCM.survival_horizon': ('90', 'day', 'RATIFIED'),
+            'RCCM.water_daily_per_person': ('15', 'L/person/day', 'DISCOVERY'),
+            'RCCM.food_daily_per_person': ('0.6', 'kg/person/day', 'DISCOVERY'),
+            'RCCM.water_90d_actual': ('0.675', 'km3', 'DISCOVERY'),
+            'RCCM.water_90d_design': ('1.35', 'km3', 'DISCOVERY'),
+            'RCCM.food_90d_actual': ('27000000', 'tonne', 'DISCOVERY'),
+            'RCCM.food_90d_design': ('54000000', 'tonne', 'DISCOVERY'),
+        }
+        self.metrics = {
+            name: (index, {'value': integration.NumericToken(value), 'unit': unit, 'status': status})
+            for index, (name, (value, unit, status)) in enumerate(inputs.items())
+        }
+        self.tables = {
+            'formula_registry': [
+                {'formula_id': 'F45', 'unit': 'km3', 'model': 'RCCM', 'dependency_keys': 'R15-B',
+                 'expression': 'population*liters_per_day*days/1e12'},
+                {'formula_id': 'F46', 'unit': 'tonne', 'model': 'RCCM', 'dependency_keys': 'R15-B',
+                 'expression': 'population*kg_per_day*days/1000'},
+            ],
+            'models': [{'model_id': 'RCCM', 'version': 'V0.2', 'model_status': 'MIXED_STATUS',
+                        'status': 'HISTORICAL'}],
+            'ratifications': [{'decision_id': 'R15-B', 'model': 'RCCM', 'status': 'RATIFIED'}],
+            'continuity_reserves': [
+                {'scenario': 'actual', 'population': '500000000', 'days': '90',
+                 'water_km3': '0.675', 'dry_food_tonne': '27000000'},
+                {'scenario': 'design', 'population': '1000000000', 'days': '90',
+                 'water_km3': '1.35', 'dry_food_tonne': '54000000'},
+            ],
+        }
+
+    def read_metric(self, identifier, unit, status):
+        index, row = self.metrics[identifier]
+        self.assertEqual((row['unit'], row['status']), (unit, status))
+        return Decimal(row['value']), f'/tables/metrics/{index}/value'
+
+    def generate(self):
+        return integration.verify_continuity_reserves(self.tables, self.metrics, self.read_metric)
+
+    def test_scoped_reserves_keep_population_labels_and_receipts_stable(self):
+        receipts = self.generate()
+        self.assertEqual(receipts, self.generate())
+        self.assertEqual({event['metric_id']: Decimal(event['decimal_result']) for event in receipts}, {
+            'RCCM.water_90d_actual': Decimal('0.675'),
+            'RCCM.food_90d_actual': Decimal('27000000'),
+            'RCCM.water_90d_design': Decimal('1.35'),
+            'RCCM.food_90d_design': Decimal('54000000'),
+        })
+        self.assertTrue(all(event['value_kind'] == 'CONDITIONAL_DESIGN' for event in receipts))
+
+    def test_mismatched_reserve_and_unratified_owner_decision_fail_closed(self):
+        self.tables['continuity_reserves'][1]['water_km3'] = '1.4'
+        with self.assertRaisesRegex(ValueError, 'water reserve does not reconcile'):
+            self.generate()
+        self.tables['continuity_reserves'][1]['water_km3'] = '1.35'
+        self.tables['ratifications'][0]['status'] = 'DISCOVERY'
+        with self.assertRaisesRegex(ValueError, 'lacks scoped source authority'):
             self.generate()
 
 

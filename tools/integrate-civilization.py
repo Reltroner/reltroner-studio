@@ -101,15 +101,24 @@ def verify_recorded_operands(rows):
 
 
 def conditional_receipt(tables, metrics, *, target_id, unit, model_version, period, formula_id, expression,
-                        result, inputs, dependencies, checks, engineering_limit):
+                        result, inputs, dependencies, checks, engineering_limit, scoped_decision=None):
     index, row = metrics[target_id]
     require(row['status'] == 'DISCOVERY' and row['unit'] == unit and isinstance(row['value'], NumericToken)
             and Decimal(row['value']) == result, f'Invalid conditional result: {target_id}')
     formula_index, formula = next((i, entry) for i, entry in enumerate(tables['formula_registry'])
                                   if entry['formula_id'] == formula_id)
     require(formula['unit'] == unit and formula['expression'] == expression, f'Source formula changed: {formula_id}')
-    require(any(f"{entry['model_id']} {entry['version']}" == model_version and entry['status'] == 'RATIFIED'
-                for entry in tables['models']), f'Model version lacks source authority: {model_version}')
+    registries = [entry for entry in tables['models'] if f"{entry['model_id']} {entry['version']}" == model_version]
+    require(len(registries) == 1, f'Model version lacks source authority: {model_version}')
+    model = registries[0]
+    if scoped_decision is None:
+        require(model['status'] == 'RATIFIED', f'Model version lacks source authority: {model_version}')
+    else:
+        require(model['model_status'] == 'MIXED_STATUS' and model['status'] == 'HISTORICAL'
+                and formula['model'] == model['model_id'] and scoped_decision in formula['dependency_keys'].split(';')
+                and any(entry['decision_id'] == scoped_decision and entry['model'] == model['model_id']
+                        and entry['status'] == 'RATIFIED' for entry in tables['ratifications']),
+                f'Model version lacks scoped source authority: {model_version} {scoped_decision}')
     receipt = {
         'authorization_id': 'RS-IC-MATH-RAT-001', 'source_dataset_id': DATASET_ID,
         'source_dataset_sha256': DATASET_SHA, 'metric_id': target_id, 'model_version': model_version,
@@ -169,6 +178,46 @@ def verify_monitoring_traffic(tables, metrics, metric):
                             checks=['decimal-equality', 'forwarded-fraction', 'zone-node-and-traffic-closure',
                                     'single-backbone-path-budget'], **common),
     ]
+
+
+def verify_continuity_reserves(tables, metrics, metric):
+    horizon, horizon_pointer = metric('RCCM.survival_horizon', 'day', 'RATIFIED')
+    require(horizon == 90, 'RCCM creator-ratified 90-day horizon differs')
+    scenarios = {row['scenario']: row for row in tables['continuity_reserves']}
+    require(len(tables['continuity_reserves']) == 2 and set(scenarios) == {'actual', 'design'},
+            'RCCM population scenarios are incomplete or overlap')
+    require(Decimal(scenarios['actual']['population']) <= Decimal(scenarios['design']['population']),
+            'RCCM design population is smaller than the actual population')
+    models = (
+        ('water', 'L/person/day', 'km3', 'F45', 'population*liters_per_day*days/1e12',
+         'water_km3', Decimal('1e12'), Decimal(15)),
+        ('food', 'kg/person/day', 'tonne', 'F46', 'population*kg_per_day*days/1000',
+         'dry_food_tonne', Decimal(1000), Decimal('0.6')),
+    )
+    receipts = []
+    for scenario, status in (('actual', 'CANON_BASELINE'), ('design', 'RATIFIED')):
+        row = scenarios[scenario]
+        population, population_pointer = metric(f'BASE.population_{scenario}', 'person', status)
+        require(population > 0 and population == population.to_integral_value()
+                and Decimal(row['population']) == population and Decimal(row['days']) == horizon,
+                f'RCCM {scenario} population or civil period does not reconcile')
+        for commodity, rate_unit, unit, formula, expression, output, conversion, expected_rate in models:
+            rate, rate_pointer = metric(f'RCCM.{commodity}_daily_per_person', rate_unit, 'DISCOVERY')
+            require(rate == expected_rate, f'RCCM stated {commodity} premise changed')
+            result = population * rate * horizon / conversion
+            require(Decimal(row[output]) == result, f'RCCM {scenario} {commodity} reserve does not reconcile')
+            receipts.append(conditional_receipt(
+                tables, metrics, target_id=f'RCCM.{commodity}_90d_{scenario}', unit=unit, model_version='RCCM V0.2',
+                period=f'90 civil days for the {scenario} population scope', formula_id=formula, expression=expression,
+                result=result, inputs={'population': str(population), 'days': str(horizon),
+                                       'daily_per_person': str(rate), 'unit_divisor': str(conversion)},
+                dependencies=[population_pointer, horizon_pointer, rate_pointer],
+                checks=['decimal-equality', 'distinct-population-scenario', 'person-day-unit-conversion',
+                        'continuity-reserves-table-parity', 'owner-decision-R15-B'],
+                engineering_limit='Conditional total at the supplied ration rate. This does not establish nutritional adequacy, available inventory, or delivery.',
+                scoped_decision='R15-B',
+            ))
+    return receipts
 
 
 def independent_checks(tables, metrics, nccm):
@@ -257,7 +306,7 @@ def independent_checks(tables, metrics, nccm):
         'engineering_limit': 'Continuous allocation assumption. No measured usage or extra generation was verified.',
     }
     receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
-    return [receipt, *verify_monitoring_traffic(tables, metrics, metric)]
+    return [receipt, *verify_monitoring_traffic(tables, metrics, metric), *verify_continuity_reserves(tables, metrics, metric)]
 
 
 def project(package, spec, nccm):
@@ -301,6 +350,7 @@ def project(package, spec, nccm):
             'reltronland-nccm-residents', 'habitat-resident-closure', 'rnesm-sector-sum', 'rnesm-generation-share-closure',
             'firm-peak-gap', 'thermal-load-rejection-and-recovery-closure', 'orbital-panel-module-area-material-identities',
             'monitoring-zone-traffic-and-backbone-budget',
+            'continuity-water-and-food-reserve-scenario-parity',
         ]},
         'ratification_events': ratifications,
     }
