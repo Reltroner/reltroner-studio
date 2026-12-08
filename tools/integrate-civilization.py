@@ -220,6 +220,32 @@ def verify_continuity_reserves(tables, metrics, metric):
     return receipts
 
 
+def verify_intervention_complexes(tables, metrics, metric):
+    complexes, complexes_pointer = metric('RATES.complexes', 'facility', 'RATIFIED')
+    cities = tables['cities_governance']
+    require(len(cities) == 3 and {row['type'] for row in cities} == {'private', 'regional_public', 'central_public'},
+            'City governance groups are incomplete or overlap')
+    require(all(isinstance(row['nodes'], NumericToken) for row in cities), 'City counts must be source numbers')
+    counts = [Decimal(row['nodes']) for row in cities]
+    require(all(count.is_finite() and count > 0 and count == count.to_integral_value() for count in counts),
+            'City counts must be positive integers')
+    city_count = sum(counts)
+    result = complexes / city_count
+    require(complexes == 24000 and result == 10 and any(
+                row['decision_id'] == 'ND5-B' and row['model'] == 'RATES' and row['status'] == 'RATIFIED'
+                and row['decision'] == '24000 intervention complexes; mean ten per city'
+                for row in tables['ratifications']), 'Intervention complex count conflicts with owner decision ND5-B')
+    city_inputs = {row['type'] + '_cities': str(count) for row, count in zip(cities, counts)}
+    return conditional_receipt(
+        tables, metrics, target_id='RATES.complexes_per_city', unit='facility/city', model_version='RATES V0.2',
+        period='national design inventory', formula_id='F79', expression='complexes/cities',
+        result=result, inputs={'complexes': str(complexes), **city_inputs},
+        dependencies=[complexes_pointer, *(f'/tables/cities_governance/{i}/nodes' for i in range(len(cities)))],
+        checks=['decimal-equality', 'distinct-city-governance-groups', 'facility-per-city', 'owner-decision-ND5-B'],
+        engineering_limit='National design mean. The calculation does not establish site distribution or deployment feasibility.',
+    )
+
+
 def independent_checks(tables, metrics, nccm):
     def metric(identifier, unit, status=None):
         index, row = metrics[identifier]
@@ -306,7 +332,8 @@ def independent_checks(tables, metrics, nccm):
         'engineering_limit': 'Continuous allocation assumption. No measured usage or extra generation was verified.',
     }
     receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
-    return [receipt, *verify_monitoring_traffic(tables, metrics, metric), *verify_continuity_reserves(tables, metrics, metric)]
+    return [receipt, *verify_monitoring_traffic(tables, metrics, metric),
+            *verify_continuity_reserves(tables, metrics, metric), verify_intervention_complexes(tables, metrics, metric)]
 
 
 def project(package, spec, nccm):
@@ -351,6 +378,7 @@ def project(package, spec, nccm):
             'firm-peak-gap', 'thermal-load-rejection-and-recovery-closure', 'orbital-panel-module-area-material-identities',
             'monitoring-zone-traffic-and-backbone-budget',
             'continuity-water-and-food-reserve-scenario-parity',
+            'intervention-complexes-city-cohort-and-owner-decision',
         ]},
         'ratification_events': ratifications,
     }

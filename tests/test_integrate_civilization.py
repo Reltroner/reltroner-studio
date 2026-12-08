@@ -153,5 +153,61 @@ class ContinuityReservesTest(unittest.TestCase):
             self.generate()
 
 
+class InterventionComplexesTest(unittest.TestCase):
+    def setUp(self):
+        self.metrics = {
+            'RATES.complexes': (0, {'value': integration.NumericToken('24000'), 'unit': 'facility',
+                                   'status': 'RATIFIED'}),
+            'RATES.complexes_per_city': (1, {'value': integration.NumericToken('10.0'), 'unit': 'facility/city',
+                                            'status': 'DISCOVERY'}),
+        }
+        self.tables = {
+            'formula_registry': [{'formula_id': 'F79', 'unit': 'facility/city', 'expression': 'complexes/cities'}],
+            'models': [{'model_id': 'RATES', 'version': 'V0.2', 'status': 'RATIFIED'}],
+            'ratifications': [{'decision_id': 'ND5-B', 'model': 'RATES', 'status': 'RATIFIED',
+                               'decision': '24000 intervention complexes; mean ten per city'}],
+            'cities_governance': [
+                {'type': 'private', 'nodes': integration.NumericToken('1800')},
+                {'type': 'regional_public', 'nodes': integration.NumericToken('540')},
+                {'type': 'central_public', 'nodes': integration.NumericToken('60')},
+            ],
+        }
+
+    def generate(self):
+        def metric(identifier, unit, status):
+            index, row = self.metrics[identifier]
+            self.assertEqual((row['unit'], row['status']), (unit, status))
+            return Decimal(row['value']), f'/tables/metrics/{index}/value'
+
+        return integration.verify_intervention_complexes(self.tables, self.metrics, metric)
+
+    def test_mean_is_repeatable_and_points_to_original_city_counts(self):
+        event = self.generate()
+        self.assertEqual(event, self.generate())
+        self.assertEqual(Decimal(event['decimal_result']), 10)
+        self.assertEqual(event['value_kind'], 'CONDITIONAL_DESIGN')
+        self.assertEqual(event['dependency_pointers'], [
+            '/tables/metrics/0/value', '/tables/cities_governance/0/nodes',
+            '/tables/cities_governance/1/nodes', '/tables/cities_governance/2/nodes',
+        ])
+
+    def test_conflicting_counts_or_source_authority_fail_closed(self):
+        city = self.tables['cities_governance'][2]
+        for changes, message in [
+            ({'type': 'private'}, 'groups are incomplete or overlap'),
+            ({'nodes': integration.NumericToken('60.5')}, 'positive integers'),
+            ({'nodes': integration.NumericToken('61')}, 'conflicts with owner decision'),
+            ({'nodes': '60'}, 'source numbers'),
+        ]:
+            with self.subTest(changes=changes):
+                self.tables['cities_governance'][2] = {**city, **changes}
+                with self.assertRaisesRegex(ValueError, message):
+                    self.generate()
+        self.tables['cities_governance'][2] = city
+        self.tables['ratifications'][0]['status'] = 'DISCOVERY'
+        with self.assertRaisesRegex(ValueError, 'conflicts with owner decision'):
+            self.generate()
+
+
 if __name__ == '__main__':
     unittest.main()
