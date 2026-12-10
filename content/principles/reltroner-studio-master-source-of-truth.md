@@ -2,10 +2,10 @@
 title: "Reltroner Studio — Master Apex Architecture, Operating, Narrative, Branding, and Worldbuilding Constitution"
 description: "Binding Apex Source of Truth for Creative Compound Systems, Civilizational Simulation, Canon Architecture, Narrative Modes, Brand Positioning, Distribution, Studio Operations, and Long-Term Worldbuilding"
 author: "Rei Reltroner"
-version: "2.4"
+version: "2.8"
 status: "Binding Apex Source of Truth"
 date: "2026-10-07"
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-10"
 published: true
 image: "/images/reltroner-studio-master-source-of-truth.webp"
 tags:
@@ -33,6 +33,11 @@ tags:
   - Two-Phase Transition Contract
   - Community Readiness
   - Strategic Focus Governance
+  - Fantasy Professional Worldbuilding
+  - Dynamic Creative Mental Model
+  - Positive-Sum Civilization
+  - Lifelong Learning
+  - Asthorteran Fashion Culture
 ---
 
 
@@ -116,6 +121,16 @@ Changes to this master document should happen only when:
 Changes should be explicit, documented, and versioned.
 
 The revision of 1 December 2026 integrates creator decisions R-01 through R-14. The physical, narrative, institutional and communication clauses below supersede conflicting earlier descriptions within that scope. The [Communication Framework](/principles/reltroner-studio-communication-framework) governs reader-facing implementation under this constitution. Ratified numerical accounts remain in the [active NCCM ledger](https://github.com/Reltroner/reltroner-studio/blob/main/data/asthortera/nccm-v6-active-cross-domain.json).
+
+The revision of 9 December 2026 (v2.5) records the creator-directed identification of **Fantasy Professional Worldbuilding** as Asthortera’s worldbuilding brand and predominant formal professional culture. This is an explicit identity clarification, not a historical in-world reform, numerical canon change, or replacement of the studio’s apex product identity. See §§5.9, 15.8 and 56. The same v2.5 revision incorporates the creator-directed **Dynamic Creative Mental Model (DCMM)** discovered on 9 December 2026: a flexible creative operating framework for protecting imaginative freedom, creator agency, and sustainable creative compounding without weakening release integrity (§§47.6–47.8, 50.1 and 56). This is an out-of-world operating principle, not a new historical or numerical canon fact.
+
+The subsequent revision of 9 December 2026 (v2.6) records the creator's explicit ratification of **Positive-Sum Civilization**, positive-sum education, lifelong learning, ecosystem prosperity capitalism, and civilizational compounding as Asthorteran canon (§18.8 and constitutional principle 56). It also records this discovery as an example of the Dynamic Creative Mental Model (§47.7). Qualitative ratification is distinct from quantitative model acceptance and public release. No new numerical account or historical enactment date is assigned.
+
+The subsequent v2.7 revision of 9 December 2026 records the creator-ratified and refined Asthorteran Fashion Culture (§15.9 and constitutional principle 57), with a national fashion register in [Civilizational Systems Worldbuilding](./civilizational-systems-worldbuilding-asthortera.md). This is a qualitative cultural and visual-continuity decision, not a new fashion census, universal dress law, occupational licensing rule, or historical reform event. The Dynamic Creative Mental Model remains the creator-side operating contract.
+
+The subsequent v2.7.1 refinement of 9 December 2026 records explicit creator ratification of the five previously proposed national fashion identities (Mapether, Scenrepolia, Krisberia, Ethaptoria and Calespia), including restaurant waitstaff-inspired clothing in Calespia. All 19 individually documented national fashion identities are now creator-ratified in the specialized register; the 18 residual states remain individually unassigned. No prevalence figures or new dress requirements are assigned.
+
+The v2.8 revision of 10 December 2026 records creator ratification of the G1 Global Default Fashion specification, Fashion Identity Separation, Aesthetic Identity Consistency, Civilizational Identity Resonance and contextual female skirt/gown preference in Aurastelia, Beluftner and Cenrestier. It synchronizes the 19 documented national profiles with the fashion register (§15.9; specialized §33.1) under the Dynamic Creative Mental Model. No numeric fashion census, new national identities, legal dress mandate or historical enactment date is assigned.
 
 ## 0.4 Source Authority and Evidence Semantics
 
@@ -783,6 +798,24 @@ A binding constraint can be **generative**, not merely prohibitive. Material pos
 The studio's USP lies in **the repeatable method of generating, relating, testing, and narratively translating worlds**, rather than only in a large map, unusual aesthetics, spectacular technology, or the number of lore pages. This is a differentiation claim about the studio's own method, **not** an unverified claim that other creators have never practiced causal worldbuilding.
 
 > **Freedom of thought creates possibility; canon integrity makes that possibility coherent; creative compounding makes it generative.**
+
+---
+
+## 5.9 Asthortera — Fantasy Professional Worldbuilding
+
+**Fantasy Professional Worldbuilding** is Asthortera’s worldbuilding brand identity: a science-fantasy second world in which formal professional culture predominates across the mature planetary civilization. Fantasy, advanced technology, metaphysical realities, local traditions and differentiated institutions coexist within ordinary professional life rather than belonging to mutually exclusive genre worlds.
+
+The distinction between identity and method is binding:
+
+- **Reltroner Studio:** creative systems studio; the apex creator- and audience-facing value remains defined in §§1.3 and 5.
+- **Creative Compound Machine:** generative creative methodology.
+- **Asthortera — Fantasy Professional Worldbuilding:** audience-facing worldbuilding identity and predominant lived cultural orientation.
+- **[Civilizational Systems Worldbuilding](./civilizational-systems-worldbuilding-asthortera.md):** the specialized systemic architecture explaining how differentiated civilizations interoperate.
+- **The Abyss of Comfort:** narrative implementation and proof of creative compounding at scale.
+
+Professional culture is not simply business attire, corporate aesthetics, bureaucracy, or the absence of magic. It is expressed through competence, role responsibility, formal communication where context calls for it, institutional participation, accountability, collaboration and cross-civilizational professional exchange. Its dominant status does not mean every individual, nation, historical period, institution or private interaction is uniform.
+
+This is a self-defined brand positioning, not an asserted exclusive genre invention, trademark, market leadership claim or guarantee of audience recognition. Preserve epistemic honesty under §§52 and 54. For an unfamiliar reader, a concise translation is: **a fantasy world where formal professional culture is the dominant social norm.** This is an explanation, not a mandated marketing tagline.
 
 ---
 
@@ -1557,6 +1590,41 @@ Each level inherits applicable planetary laws, infrastructure capabilities, hist
 
 ---
 
+## 15.8 Predominant Formal Professional Culture
+
+In contemporary Asthortera, formal professional culture is a predominant planetary social orientation, particularly visible in work, education, institutional life and intercivilizational exchange. It operates alongside distinct national cultures, languages, traditions, governance models, aesthetics and spiritual or metaphysical practices. Professional participation can extend across public, private, creative, scientific and other lawful domains without reducing society to employment or corporate identity.
+
+Show this baseline through lived interactions, institutions, competent ordinary work and meaningful consequences, not only through costumes, titles or spectacular elite settings. Informal speech, leisure, family life, humor, artistic experimentation, rest, dissent and non-professional communities remain legitimate. Formality is contextual; professionalism is not proof of moral virtue, universal meritocracy, perfect institutions or freedom from Nytherion. Material dignity and local agency remain protected by the existing canon.
+
+Fantasy phenomena may participate in professional or institutional systems where supported by their specific canon. Do not infer that every supernatural phenomenon is understood, regulated, controllable or commercially usable. Historical cultures and exceptional local conditions retain their own evidence-based development.
+
+---
+
+## 15.9 Asthorteran Fashion Culture (Creator-Ratified, 2026-12-09)
+
+**Global and national fashion coexist.** Asthortera has a shared planetary visual signature expressed through everyday professional culture, together with prominent national fashion identities reflecting each civilization's passions, professions, institutions and aesthetics. Both can be common in the same population as distinct coherent outfit systems; natural category overlap is not indiscriminate mixing. Where specified by the creator, the prevalence of national and global styles is qualitatively comparable; no exact percentages, mutually exclusive categories, or uniform country-by-country distribution are assigned.
+
+- **G1 — Global Default Fashion (first-ranked general fashion):** a solid-color, unpatterned formal fabric shirt and black or dark navy formal fabric tailored-fit trousers. Male and female residents wear the same unisex trouser design, full-length to the heel, covering the ankle. This is the most common planetary outfit, not national dress. Female residents generally favor unisex long trousers over skirts in global fashion. Photo-bearing employee/work ID cards worn on the front of the body are familiar in everyday professional dress.
+- **Second-ranked general fashion:** checkered shirts originating in Pencilfania and adopted across Asthortera, commonly paired with full-length trousers or jeans by both male and female residents.
+- **Less common styles:** hoodies, shorts and sleeveless shirts are associated with influences from outside Asthortera and are relatively uncommon, but exist. Short-sleeved clothing and short skirts also exist; the origin claim is not extended to those categories without evidence.
+- **Athletic wear:** full-length training trousers and leggings are common for both male and female residents, with silhouettes similar to full-length swimwear. Short-sleeved tops, shorts and short skirts remain available and less prevalent than long athletic bottoms in the stated context.
+- **Aquatic wear:** wetsuits or long-sleeved swim tops paired with full-length swim bottoms are common for both male and female residents at pools, waterparks, beaches, rivers and other aquatic recreation sites. Short swimwear, bikinis and other more revealing swim styles are relatively uncommon, not forbidden.
+- **Setting-specific gender premise:** the creator assigns two gender categories, male and female, in Asthortera. This is a fictional setting premise; it does not establish species-specific reproductive biology, medical rules, citizenship restrictions or an assertion about real-world gender.
+
+**Civilizational Identity Resonance.** National fashion expresses the deepest national identity of a civilization as a whole, not just its leading occupation. It reflects national history, philosophy, collective passions, professional specialization, institutions, economy, education, technology, built environment and aspirations. As a portable civilizational identity, it expresses belonging without determining citizenship, credentials, individual worth or personal preference.
+
+**Fashion Identity Separation and Aesthetic Identity Consistency.** Global Default Fashion and National Civilizational Fashion coexist as distinct, coherent outfit systems. The G1 default is plain, neat and consistent, not a national costume and not mixed with incompatible national garments, especially the royal, wizard/witch and medieval/knight fantasy attire of Aurastelia, Beluftner and Cenrestier. A resident may wear either complete style in context. Natural category overlap is not hybridization: Reltronland's premium corporate national identity already aligns with G1, and Pencilfania's native checkered style is also global G2. This is a cultural and visual design principle, not a universal legal dress prohibition.
+
+**Contextual female fantasy fashion.** In the national fashion of Aurastelia, Beluftner and Cenrestier, female residents more often wear skirts and gowns than trousers because aesthetic beauty is a strong national cultural value. This does not reverse the global female preference for unisex full-length trousers or change athletic and aquatic conventions.
+
+These are cultural preferences and relative prevalence, not compulsory dress codes. National attire may be a civilian aesthetic rather than proof of occupation, rank, authorization or professional credentials. Authentic employee identification and specialized protective equipment retain their applicable functions and rules. Private preferences, leisure, national traditions, and context-specific clothing remain legitimate.
+
+**Reltronland's fashion anomaly:** premium corporate professional fashion is itself its national identity, closely overlapping the dominant global formal professional style rather than forming a separate thematic counterpart. The distinction is its premium corporate expression and structural civilizational identity, not a claim of exclusive ownership of global fashion or universal superiority.
+
+The [national fashion register](./civilizational-systems-worldbuilding-asthortera.md) distinguishes creator-ratified national identities, source-supported context, development candidates and unassigned states. The v2.7.1 refinement ratifies all 19 documented national entries, including Mapether's textile and jazz professional fashion, Scenrepolia's electromagnetic engineering and research fashion, Krisberia's crystalline artisan-designer fashion, Ethaptoria's puzzle and academic research fashion, and Calespia's culinary, agricultural, food-science and restaurant waitstaff-inspired fashion. Their individual prevalence remains unassigned; the 18 residual states retain the global baseline without newly assigned national fashion identities. Its country-specific refinements are subordinate to this principle and nation-specific canon. External visual analogies are translation references, not imported Earth history or third-party fictional continuity. Do not treat an illustration, costume, or unassigned percentage as demographic evidence.
+
+---
+
 # 16. Narrative Camera Principle
 
 ## 16.1 The Camera Is Not Statistically Representative
@@ -1856,6 +1924,36 @@ Ordinary work, family, love, grief, friendship and rest remain legitimate subjec
 - The already-ratified [Henchoway](../factions/henchoway.md) and [Nytherion](../philosophies/nytherion-abyss.md) recognition-scarcity boundary remains intact: restorative ordinary life is not equivalent to engineered loss of agency.
 
 **Publication gate:** New ecotype lists, REIC naming, salary figures, QA vacancy rates, AI adoption estimates, PPP basket assumptions and VAT scenarios do **not** become Canon C merely by being linked here. The internal [decision register](../remodeling/asthortera-2026-11-17-integration-decision-register.md) records remaining measurement/legal decisions and must not be published as public Studio content.
+
+---
+
+## 18.8 Positive-Sum Civilization and Lifelong Learning (Creator-Ratified, 2026-12-09)
+
+**Asthortera is a Positive-Sum Civilization:** its dominant developmental orientation is to expand collective productive, intellectual, institutional and infrastructural capacity rather than make prosperity depend on depriving others. With approximately 4.412 trillion sentients and planetary SDI 0.947, its immense consumption burden coexists with a comparatively stable, highly developed planetary order. Its prosperity is not premised on reducing individual consumption: rising consumption and aspirations are supported through expanding capacity, innovation, productive efficiency, and value creation. This is a ratified qualitative civilizational mechanism, not a calculated planetary carrying-capacity or Earth-to-Asthortera consumption ratio.
+
+**Positive-Sum Education and Zero-Sum Educational Intolerance.** Asthortera maintains a non-negotiable educational standard against educational practices that systematically instill exploitative zero-sum conduct: treating others' deprivation, powerlessness, or destruction of opportunity as the necessary foundation of personal success. Such violations are subject to formal legal process under applicable jurisdiction, not merely voluntary pedagogical criticism. Teaching zero-sum game theory, history, strategy or defensive analysis as knowledge is distinct from inculcating exploitation; bounded competitive games, scarce opportunities, lawful rivalry and critical inquiry remain possible. The exact statutory elements, enforcement bodies, procedures and penalties remain for jurisdiction-specific canon; the ratified rule is the strict standard and legal accountability, not an invented uniform penal code.
+
+**Lifelong Learning** is a dominant planetary educational and professional culture. Education extends beyond graduation or initial employment: sentients can develop new disciplines, change professions, share knowledge, collaborate and accumulate competence across long lives. Learning is not a compulsory productivity quota or a condition of material dignity; rest, ordinary life and voluntary participation remain legitimate.
+
+**Ecosystem Prosperity Capitalism** connects private wealth creation with the prosperity of the surrounding social and economic ecosystem. Wealth, enterprise, ownership, discretionary consumption, investment and competition remain legitimate. The prevailing principle is that great private wealth loses much of its lived and civilizational value when preventable material deprivation persists around it. Broad prosperity supports demand, talent, infrastructure, trust, collaboration, innovation and further opportunities for private and public value creation. This complements post-scarcity epistemic capitalism (§18.4), not an abolition of markets or a claim of identical incomes, mandatory redistribution mechanisms, guaranteed institutional acceptance, or an absence of competition.
+
+**Civilizational Compounding** is the reinforcing relationship among lifelong education, human capital, innovation, expanded productive capacity, broad prosperity, increasing consumption, and reinvestment in new capabilities. Professional culture and institutional integrity support that relationship. Population is both a consumption demand and a potential source of knowledge, creativity, experience, demand and value creation.
+
+    POSITIVE-SUM EDUCATION / LIFELONG LEARNING
+                    ↓
+    COMPETENCE / KNOWLEDGE / PROFESSIONAL COOPERATION
+                    ↓
+    INNOVATION / PRODUCTIVE AND INSTITUTIONAL CAPACITY
+                    ↓
+    BROAD PROSPERITY / PURCHASING POWER
+                    ↓
+    CONSUMPTION / DEMAND / INVESTMENT
+                    ↓
+    FURTHER EDUCATION AND CAPABILITY CREATION
+
+The flywheel is a causal design principle, not a guarantee of automatic growth at every moment, a perpetual-motion claim, or a quantified elasticity. Material dignity, ecological and legal responsibilities, sovereign agency, epistemic competition, scarce attention and exceptional failures remain governed by the existing canon. The active NCCM ledger retains authority over quantitative accounts; no new GDP, consumption, efficiency, SDI, population, or planetary-capacity values follow automatically from this ratification.
+
+> **The prevailing ideal is to enlarge the capacity of civilization to support expanding lives, rather than require others to become poorer for one person to prosper.**
 
 ---
 
@@ -2830,6 +2928,7 @@ Before publishing a major Reltroner piece, ask:
 - If an experience resembles Earth, is its mechanism translated into Asthortera rather than labeled an anomaly merely for being familiar?
 - Does the scene distinguish planetary invariants from national, node-level, and exceptional cases?
 - Would its familiar trope still make causal sense if its visual genre conventions were removed?
+- Where relevant, does the portrayal make Asthortera’s predominant formal professional culture legible without erasing local identity, private life, fantasy, uncertainty or institutional fallibility (§15.8)?
 
 ---
 
@@ -2873,6 +2972,12 @@ Avoid reducing Reltroner Studio into:
 # 41. Brand Memory Rules
 
 The desired audience association should become:
+
+### Asthortera
+
+> **Fantasy Professional Worldbuilding — a fantasy world where formal professional culture predominates.**
+
+This is the worldbuilding identity, not a replacement for the studio-level value proposition or the distinct national brand identities below.
 
 ### Reltronland
 
@@ -3168,6 +3273,58 @@ Do not reward an addition solely for greater size, strangeness, power, darkness,
 
 ---
 
+## 47.6 Dynamic Creative Mental Model (DCMM)
+
+**The creator must be free to choose the mental mode that serves the current creative need.** Generating possibilities and evaluating them are complementary capabilities, not obligations that must operate simultaneously. Premature evaluation can interrupt imaginative momentum; evaluation remains essential when a candidate approaches canon acceptance.
+
+The creator identified this framework on 9 December 2026 after developing Reltroner Studio with AI since March 2025. It records a discovered working preference and an operating direction, not a retrospective claim that earlier progress would have been quantifiably greater or a validated psychological treatment.
+
+| Creative mode | Human purpose | AI role | Possible output |
+|---|---|---|---|
+| Imaginative Exploration | Enjoy, inhabit and freely imagine the world | Imaginative companion; expand atmosphere, experiences and possibilities without unsolicited constructive criticism | Images of lived experience, scenes, feelings, raw possibilities, or enjoyment alone |
+| Creative Discovery | Notice patterns, identities and new relationships | Discovery partner; name emerging concepts and offer alternatives without forcing closure | Questions, concepts, hypotheses and candidate abstractions |
+| Systemic Brainstorming | Build depth and connect domains | Systems-design partner; expand structures, causal relationships and implications at the requested depth | Models, relationships and candidate designs |
+| Constructive Evaluation | Improve ideas through deliberate critique | Constructive critic; identify weaknesses, trade-offs, contradictions and improvement options | Evaluation findings and revisions |
+| Deterministic Validation | Establish reproducible consistency where applicable | Auditor; check arithmetic, logic, dependencies, evidence and scope; distinguish deterministic tests from interpretive judgments | Test results, evidence and unresolved blockers |
+| Canon Integration | Incorporate authorized, validated changes | Implementation partner; preserve source authority, version history, dependencies and release controls | Governed canon or operating-document changes |
+
+These modes are **selectable, reversible, repeatable and non-linear**. A creator may stay in a mode, skip nonessential exploration steps, return to imagination, combine explicitly chosen roles, or end a session without generating a deliverable. No mandatory six-step pipeline, session duration, productivity quota, or canon ratification follows from the framework. Required validation and release controls still apply when accepting or publishing canon.
+
+## 47.7 Human–AI Mode-Switching Contract
+
+The creator owns the active creative mode and may change it using ordinary language. This contract applies across AI assistants (including ChatGPT, Gemini, Claude and future tools); it is an intended collaboration behavior, not a claim that every platform can persist or enforce it.
+
+- When Imaginative Exploration is active, join the imaginative premise; elaborate sensory experiences, ordinary life, aesthetics, emotions and possibilities. Do not introduce unsolicited constructive critique, feasibility audits, canon contradiction hunts, Earth-realism objections, scoring, validation demands or pressure to formalize the idea. Do not require a useful output.
+- In Creative Discovery and Systemic Brainstorming, develop the requested possibilities and relationships. Do not automatically switch to criticism or validation merely because an idea is ambitious, incomplete or unusual.
+- When the creator requests critique, testing, implementation, or canon acceptance, adopt the corresponding mode for that task. Keep its scope explicit; do not retrospectively treat all prior exploration as approved canon. Return to the creator's chosen mode when requested. Explicit ratification changes the authority of the specified idea, not the mode or status of every earlier speculative statement; when the creator requests a repository patch, perform bounded Canon Integration and preserve release controls. The 9 December 2026 Positive-Sum Civilization ratification (§18.8) and the 10 December 2026 fashion refinement (§15.9) are recorded examples of imaginative exploration followed by explicit creator acceptance and bounded documentation, not a mandatory sequence for future sessions. The latter synchronizes the master principle, specialized register and national profiles without ratifying unrelated exploratory examples or unmeasured prevalence.
+- If intent is unclear, follow the immediate conversational purpose and the last applicable explicit mode instruction where available. Ask a brief clarification only when a material ambiguity prevents useful work; otherwise proceed with a reversible interpretation. A new assistant/session should not claim persistent context it cannot access.
+- Do not confuse imaginative engagement with factual agreement, proof, official endorsement, or commercial validation. Keep fictional possibilities distinct from real-world factual claims and observe applicable safety, consent, security and authorization boundaries.
+- Preserve the existing canon lifecycle and authority. Mode selection does not authorize publication, commits, deployment, irreversible changes, or unratified qualitative canon. Apply existing delegated deterministic correction rules only within their authorized scope; the assistant must not expand its own authority.
+
+## 47.8 Sustainable Creative Compounding and the First Audience
+
+The creator is also the **first audience of Asthortera**. Enjoying a map, imagining a journey, inhabiting an ordinary professional life, revisiting a character or simply appreciating a civilization is a legitimate creative activity even if nothing is written, measured, or published.
+
+    IMAGINATION / ENJOYMENT
+        ↕
+    DISCOVERY / SYSTEMIC BRAINSTORMING
+        ↕
+    EVALUATION / VALIDATION
+        ↕
+    AUTHORIZED INTEGRATION
+        ↕
+    NEW WORLD STATES TO ENJOY AND EXPLORE
+
+This is a possible feedback loop, not a prescribed order. Existing canon can become input for imagination; imagination can generate new questions; the creative system can deepen the world; the deeper world can renew curiosity. In parallel, the creator can learn how their own attention, motivation, preferences and working practices evolve. **External creative compounding and internal self-knowledge can reinforce each other.**
+
+The operating objective is to sustain enjoyment, curiosity, quality, agency and continuity over the long horizon, rather than maximizing output in every session. Rest, leisure, nonproductive imagination and stopping are valid choices; they do not need to justify themselves through later output. The framework is a working hypothesis for reducing avoidable creative exhaustion and premature evaluative pressure. Its effectiveness for the individual creator must be learned through experience, not presented as a guaranteed burnout cure, clinical intervention, or evidence of future franchise success. No tracking or formal review is required during imaginative exploration.
+
+Asthortera's potential as a franchise and the strength of its distinctive positioning are sources of creative possibility, not obligations to convert every enjoyable thought into commercial work. Any future creator-facing educational use of this framework must distinguish the studio's own experience from demonstrated learner outcomes under §52 and §56.
+
+> **Imagination provides possibilities; systems develop them; critique sharpens them; validation protects integrity. The creator chooses when each is needed.**
+
+---
+
 # 48. The Abyss of Comfort Macro-Narrative Architecture
 
 ## 48.1 Season as High-Level Abstraction
@@ -3452,6 +3609,8 @@ Before canonical release, the creator must retain maximum freedom to:
 Private development is allowed to be unstable.
 
 Published canon is not.
+
+The Dynamic Creative Mental Model (§§47.6–47.8) also protects exploration before a draft exists. Enjoyment, speculative scenes and brainstorming are not automatically canon candidates. Do not apply release audits to a freely imagined possibility merely because it was discussed. Once an idea is deliberately advanced for acceptance or publication, apply the existing canon gates and evidence requirements.
 
 ## 50.2 Production Boundary
 
@@ -4779,6 +4938,10 @@ Reltroner Studio must preserve the following truths:
 51. **The 365-day civil year and approximately 668-day astronomical revolution serve different purposes. Assigned anchors, external physical models and open canon remain distinguishable.**
 52. **Shared continuity allows independent points of view and standalone entry. Record critical corrections through the existing canon lifecycle.**
 53. **Public institutional wording describes functions. Preserve spiritual and necessary historical references in context, and use the minimum lore the reader needs for the current choice.**
+54. **Fantasy Professional Worldbuilding is Asthortera’s worldbuilding brand identity. Formal professional culture predominates in its contemporary planetary civilization without requiring cultural homogenization, universal formality, moral perfection or the elimination of fantasy. Civilizational Systems Worldbuilding remains its specialized systemic architecture.**
+55. **The Dynamic Creative Mental Model protects creator-directed, non-linear switching between imagination, discovery, systemic brainstorming, constructive evaluation, deterministic validation and authorized canon integration. Imaginative exploration is legitimate without unsolicited criticism or deliverables; acceptance and publication still require the applicable canon gates. Sustainable creative compounding and self-knowledge are operating objectives, not guaranteed outcomes.**
+56. **Asthortera's Positive-Sum Civilization is grounded in legally enforced educational intolerance of exploitative zero-sum inculcation, lifelong learning, ecosystem prosperity capitalism, professional culture, institutional integrity and civilizational compounding. Its broad prosperity supports expanding consumption through expanding capability, not through required consumption reduction or deprivation of others. Lawful competition, sovereign agency, material dignity, critical inquiry and the authority of quantitative canon remain intact (§18.8).**
+57. **Asthorteran Fashion Culture preserves a dominant global professional full-length style, Pencilfania-origin checkered fashion, common full-length athletic and aquatic clothing, and distinct national identities. Reltronland's premium corporate professional aesthetic is an overlapping structural anomaly. Cultural prevalence is not mandatory dress, proof of occupational credentials, or a quantified census (§15.9). National fashion embodies the deepest civilizational identity; the global default and national outfits retain aesthetic consistency, with natural overlap distinguished from incompatible fusion and contextual female skirt/gown preference in the three specified fantasy civilizations.**
 
 ---
 
