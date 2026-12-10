@@ -1,7 +1,9 @@
 """Independent regression fixtures for conditional civilization calculations."""
 
 import importlib.util
+import json
 import unittest
+from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
 
@@ -207,6 +209,60 @@ class InterventionComplexesTest(unittest.TestCase):
         self.tables['ratifications'][0]['status'] = 'DISCOVERY'
         with self.assertRaisesRegex(ValueError, 'conflicts with owner decision'):
             self.generate()
+
+
+class DesignInventoryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ledger = Path(__file__).resolve().parents[1] / 'data' / 'asthortera' / 'reltronland-civilization-v1.2.0.json'
+        tables = json.loads(ledger.read_bytes())['tables']
+        names = ('metrics', 'models', 'formula_registry', 'ratifications', 'network_traffic',
+                 'network_backbone_reconciliation', 'orbital_radiator_inventory')
+        cls.source_tables = {
+            name: [{key: integration.NumericToken(value['decimal']) if isinstance(value, dict) else value
+                    for key, value in row.items()} for row in tables[name]['rows']]
+            for name in names
+        }
+
+    def setUp(self):
+        self.tables = deepcopy(self.source_tables)
+        self.metrics = {row['id']: (i, row) for i, row in enumerate(self.tables['metrics'])}
+
+    def metric(self, identifier, unit, status):
+        index, row = self.metrics[identifier]
+        self.assertEqual((row['unit'], row['status']), (unit, status))
+        return Decimal(row['value']), f'/tables/metrics/{index}/value'
+
+    def test_design_telemetry_reconciles_with_the_single_backbone(self):
+        event = integration.verify_cyber_telemetry(self.tables, self.metrics, self.metric)
+        self.assertEqual(Decimal(event['decimal_result']), 312500000000000000)
+        design = next(row for row in self.tables['network_traffic'] if row['scenario'] == 'design')
+        design['payload_bps'] = '1'
+        with self.assertRaisesRegex(ValueError, 'traffic and installed backbone do not reconcile'):
+            integration.verify_cyber_telemetry(self.tables, self.metrics, self.metric)
+
+    def test_telemetry_requires_ratified_rate_and_matching_budget(self):
+        ratio = self.metrics['RCDSM.telemetry_fraction'][1]
+        ratio['value'] = '0.006'
+        with self.assertRaisesRegex(ValueError, 'Design cyber telemetry budget differs'):
+            integration.verify_cyber_telemetry(self.tables, self.metrics, self.metric)
+
+    def test_panel_material_excludes_the_normal_subset_and_keeps_dependency(self):
+        events = integration.verify_orbital_panel_material(self.tables, self.metrics, self.metric)
+        self.assertEqual(events, integration.verify_orbital_panel_material(self.tables, self.metrics, self.metric))
+        self.assertEqual([Decimal(event['decimal_result']) for event in events], [467184, 1274979000000])
+        self.assertIn(events[0]['source_pointer'], events[1]['dependency_pointers'])
+        total = self.metrics['ROTRN.total_modules'][1]
+        total['value'] = str(2549958 + 1415640)
+        with self.assertRaisesRegex(ValueError, 'overlapping train'):
+            integration.verify_orbital_panel_material(self.tables, self.metrics, self.metric)
+
+    def test_emergency_module_count_must_round_up_across_all_sectors(self):
+        train = next(row for row in self.tables['orbital_radiator_inventory']
+                     if row['train'] == 'independent_emergency')
+        train['modules'] = '467178'
+        with self.assertRaisesRegex(ValueError, 'sector rounding differs'):
+            integration.verify_orbital_panel_material(self.tables, self.metrics, self.metric)
 
 
 if __name__ == '__main__':

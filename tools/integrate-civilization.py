@@ -5,7 +5,7 @@ import csv
 import hashlib
 import json
 import re
-from decimal import Decimal, localcontext
+from decimal import Decimal, ROUND_CEILING, localcontext
 from pathlib import Path
 
 
@@ -246,6 +246,101 @@ def verify_intervention_complexes(tables, metrics, metric):
     )
 
 
+def verify_cyber_telemetry(tables, metrics, metric):
+    population, population_pointer = metric('BASE.population_design', 'person', 'RATIFIED')
+    busy, busy_pointer = metric('RGTNM.busy_hour_design', 'bit/s', 'DISCOVERY')
+    fraction, fraction_pointer = metric('RCDSM.telemetry_fraction', 'fraction', 'RATIFIED')
+    backbone, _ = metric('RGTNM.single_backbone_capacity', 'bit/s', 'DERIVED_RATIFIED')
+    design_rows = [row for row in tables['network_traffic'] if row['scenario'] == 'design']
+    require(len(design_rows) == 1 and population > 0 and population == population.to_integral_value(),
+            'Design network population scope differs')
+    row = design_rows[0]
+    concurrent = population / 5
+    payload = concurrent * 10**8
+    require(Decimal(row['population']) == population and Decimal(row['concurrent_users']) == concurrent
+            and Decimal(row['payload_bps']) == payload
+            and Decimal(row['with_overhead_bps']) == payload * Decimal('1.25') == busy
+            and Decimal(row['provisioned_bps']) == 2 * backbone,
+            'Design traffic and installed backbone do not reconcile')
+    result = busy * fraction
+    reconciliation = {item['component']: Decimal(item['bps']) for item in tables['network_backbone_reconciliation']}
+    require(len(reconciliation) == len(tables['network_backbone_reconciliation'])
+            and fraction == Decimal('0.005') and reconciliation['base_busy_hour'] == busy
+            and reconciliation['cyber_telemetry'] == result and
+            busy + result < reconciliation['required_single'] <= backbone, 'Design cyber telemetry budget differs')
+    return conditional_receipt(
+        tables, metrics, target_id='RCDSM.telemetry_design', unit='bit/s', model_version='RCDSM V0.2',
+        period='design population busy hour', formula_id='F57', expression='busy_hour*0.005', result=result,
+        inputs={'design_population': str(population), 'busy_hour_bits_per_second': str(busy),
+                'telemetry_fraction': str(fraction)},
+        dependencies=[population_pointer, busy_pointer, fraction_pointer],
+        checks=['decimal-equality', 'design-baseline-with-overhead', 'distinct-telemetry-in-current-backbone'],
+        engineering_limit='Conditional busy-hour allocation. This does not establish measured traffic or network availability.',
+        scoped_decision='R24-B',
+    )
+
+
+def verify_orbital_panel_material(tables, metrics, metric):
+    count, count_pointer = metric('ROTRN.main_peak_modules', 'module', 'RATIFIED')
+    capacity, capacity_pointer = metric('IEVTN.capacity', 'PW', 'RATIFIED')
+    sectors, sectors_pointer = metric('ROTRN.sectors', 'sector', 'RATIFIED')
+    temperature, temperature_pointer = metric('ROTRN.temperature', 'K', 'RATIFIED')
+    intensity, intensity_pointer = metric('ROTRN.material_intensity', 'kg/m2_emitting', 'RATIFIED')
+    emissivity, emissivity_pointer = metric('ROTRN.emissivity', 'fraction', 'DISCOVERY')
+    derating, derating_pointer = metric('ROTRN.derating', 'fraction', 'DISCOVERY')
+    area, area_pointer = metric('ROTRN.emitting_area_module', 'km2', 'DISCOVERY')
+    require(sectors == 6 and temperature == 320 and area == 100 and intensity == 5
+            and emissivity == Decimal('0.9') and derating == Decimal('0.8')
+            and capacity == 20 and count == 2082774, 'Orbital panel premises differ')
+    flux = emissivity * derating * Decimal('5.670374419e-8') * temperature**4
+    batch_capacity = flux * area * 10**6 * sectors / 10**15
+    emergency = (capacity / batch_capacity).to_integral_value(rounding=ROUND_CEILING) * sectors
+    inventory = {row['train']: row for row in tables['orbital_radiator_inventory']}
+    require(len(inventory) == len(tables['orbital_radiator_inventory']) == 3
+            and set(inventory) == {'normal_subset', 'main_peak', 'independent_emergency'},
+            'Orbital train identities overlap or are incomplete')
+    normal = Decimal(inventory['normal_subset']['modules'])
+    main = inventory['main_peak']
+    reserve = inventory['independent_emergency']
+    require(0 < normal < count and Decimal(main['modules']) == count
+            and Decimal(reserve['target_PW']) == capacity and Decimal(reserve['modules']) == emergency,
+            'Orbital train scope or sector rounding differs')
+    for row, modules in ((main, count), (reserve, emergency)):
+        require(Decimal(row['modules_sector']) * sectors == modules and
+                Decimal(row['emitting_km2']) == modules * area and
+                Decimal(row['material_tonne']) == modules * area * 1000 * intensity,
+                'Orbital panel area or material differs')
+    total_area, total_area_pointer = metric('ROTRN.total_emitting_area', 'km2', 'DISCOVERY')
+    total_count, _ = metric('ROTRN.total_modules', 'module', 'DISCOVERY')
+    require(total_count == count + emergency and total_area == total_count * area,
+            'Orbital total includes an overlapping train or differing area')
+    scope = {'model_version': 'ROTRN V0.2', 'period': 'nominal thermal design inventory'}
+    _, emergency_pointer = metric('ROTRN.emergency_modules', 'module', 'DISCOVERY')
+    return [
+        conditional_receipt(
+            tables, metrics, target_id='ROTRN.emergency_modules', unit='module', formula_id='F69',
+            expression='ceil(target_W/(flux*100e6)/6)*6', result=emergency,
+            inputs={'nominal_target_PW': str(capacity), 'screening_flux_W_per_m2': str(flux),
+                    'emitting_area_km2_per_module': str(area), 'independent_sectors': str(sectors)},
+            dependencies=[capacity_pointer, sectors_pointer, temperature_pointer, emissivity_pointer,
+                          derating_pointer, area_pointer],
+            checks=['decimal-equality', 'nominal-capacity-sector-rounding', 'independent-emergency-train'],
+            engineering_limit='Nominal module count under the stated flux model. It does not establish installed stock, physical feasibility, or 20 PW after sector loss.',
+            **scope,
+        ),
+        conditional_receipt(
+            tables, metrics, target_id='ROTRN.total_material', unit='tonne', formula_id='F70',
+            expression='emitting_km2*1e6*5/1000', result=total_area * 1000 * intensity,
+            inputs={'main_modules': str(count), 'emergency_modules': str(emergency),
+                    'total_emitting_km2': str(total_area), 'mass_kg_per_emitting_m2': str(intensity)},
+            dependencies=[count_pointer, emergency_pointer, area_pointer, total_area_pointer, intensity_pointer],
+            checks=['decimal-equality', 'emitting-area-and-mass-parity', 'normal-subset-counted-once'],
+            engineering_limit='Panel-only conditional material mass. Procurement, other orbital stock, and engineering feasibility remain unverified.',
+            **scope,
+        ),
+    ]
+
+
 def independent_checks(tables, metrics, nccm):
     def metric(identifier, unit, status=None):
         index, row = metrics[identifier]
@@ -333,7 +428,8 @@ def independent_checks(tables, metrics, nccm):
     }
     receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
     return [receipt, *verify_monitoring_traffic(tables, metrics, metric),
-            *verify_continuity_reserves(tables, metrics, metric), verify_intervention_complexes(tables, metrics, metric)]
+            *verify_continuity_reserves(tables, metrics, metric), verify_intervention_complexes(tables, metrics, metric),
+            verify_cyber_telemetry(tables, metrics, metric), *verify_orbital_panel_material(tables, metrics, metric)]
 
 
 def project(package, spec, nccm):
@@ -379,6 +475,8 @@ def project(package, spec, nccm):
             'monitoring-zone-traffic-and-backbone-budget',
             'continuity-water-and-food-reserve-scenario-parity',
             'intervention-complexes-city-cohort-and-owner-decision',
+            'cyber-telemetry-design-baseline-and-single-backbone-budget',
+            'orbital-panel-sector-rounding-and-nonoverlapping-material',
         ]},
         'ratification_events': ratifications,
     }
