@@ -2,7 +2,7 @@
 title: "For Recruiters & Collaborators – Professional Profile"
 description: "System Architect–oriented backend engineer focused on authentication, modular ERP, and long-term system stability."
 date: "2026-01-12"
-published: true
+published: false
 image: "/images/reltroner-cv-banner.webp"
 ---
 
