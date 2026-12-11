@@ -1,7 +1,8 @@
 ---
 title: "For Recruiters & Collaborators"
-description: "Raidan Sandra (Rei Reltroner): Full-Stack / Platform Engineer. Four evidence-linked Problem → Solution → Result case studies across data provenance, content discovery, LMS frontend, and HR workflows."
+description: "Raidan Sandra (Rei Reltroner): Full-Stack / Platform Engineer. Evidence-linked engineering case studies across data provenance, content discovery, LMS frontend, HR workflows, and a RevoU coding camp project, with visual project and learning evidence."
 date: "2026-11-18"
+lastUpdated: "2026-12-11"
 published: true
 image: "/images/for-recruiters-banner.webp"
 ---
@@ -34,9 +35,13 @@ At **Reltroner Studio**, I have worked on frontend products, data tools, course 
 
 **Result:** A reproducible pinned baseline compared **448 paths** and generated **422 JSON-field findings**. Documented *local* verification: **180 Node**, **24 Python**, and **441 browser tests passed** (one browser test skipped by configuration).
 
-**Evidence:** [Source repository](https://github.com/Reltroner/reltroner-statistics) · [Architecture and documentation](https://github.com/Reltroner/reltroner-statistics/tree/main/docs) · **[Live deployment](https://statistics.reltroner.com/)**
+**Evidence:** [Source repository](https://github.com/Reltroner/reltroner-statistics) · [Architecture and documentation](https://github.com/Reltroner/progress-documentation/tree/main/reltroner-statistics) · **[Live deployment](https://statistics.reltroner.com/)**
 
 The figures above are pinned-baseline and documented local-test results, **not** proof that the latest commit is deployed on the public website.
+
+![Reltroner Statistics analysis interface showing a bubble chart of fictional Asthorteran national data, with configurable axes and population-based bubble sizes.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/statistic-screenshot.webp)
+
+*Interface screenshot: the analysis workspace for modeled fictional national data. This illustrates the product interface, not verification of the pinned test baseline or current deployment SHA.*
 
 ### 02 | Reltroner Studio — Reader-First Content Discovery
 
@@ -48,6 +53,10 @@ The figures above are pinned-baseline and documented local-test results, **not**
 
 **Evidence:** [Source repository](https://github.com/Reltroner/reltroner-studio) · **[Live deployment](https://reltroner.com/)** · [Reader journey](https://www.reltroner.com/readers) · [Creator journey](https://www.reltroner.com/creators)
 
+![Reltroner Studio archive interface showing country-profile cards, reading times and navigation.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/screenshot-studio.webp)
+
+*Interface screenshot: the archive's country-profile cards and discovery navigation.*
+
 ### 03 | Reltroner LMS-FE — Course Content & UX
 
 **Problem:** Duplicated lesson information and inconsistent publishing rules risked stale navigation and the exposure of unpublished drafts.
@@ -57,6 +66,10 @@ The figures above are pinned-baseline and documented local-test results, **not**
 **Result:** The current catalog presents **Worldbuilding Operating System** with **one authored public lesson**. Its broader **89-lesson curriculum is a plan, not a claim of 89 completed lessons**; unpublished material is excluded from public static output through validated publishing rules.
 
 **Evidence:** [LMS-FE source](https://github.com/Reltroner/LMS-FE) · **[Live deployment](https://lms.reltroner.com/)** · [Course architecture](https://github.com/Reltroner/LMS-FE/blob/main/COURSE_ARCHITECTURE.md) · [Course implementation](https://github.com/Reltroner/LMS-FE/blob/main/src/catalog/courses/worldbuilding-operating-system/course.ts)
+
+![Reltroner Learning Academy lesson page showing What Is Worldbuilding, media tabs, and planned curriculum entries.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/lms-screenshot.webp)
+
+*Interface screenshot: the authored Worldbuilding Operating System lesson, its media options, and planned curriculum entries.*
 
 ### 04 | Reltroner HRM — Operational Workflow Delivery
 
@@ -68,6 +81,16 @@ The figures above are pinned-baseline and documented local-test results, **not**
 
 **Evidence:** [Source repository and deployment guide](https://github.com/Reltroner/reltroner-hr-app) · **[Live deployment](https://hrm.reltroner.com/)**
 
+### 05 | Expense & Budget Visualizer — RevoU Coding Camp (Educational Project)
+
+**Problem:** Individual expense records can make it difficult to understand spending patterns and monthly limits.
+
+**Solution:** Implemented a responsive client-side web application using HTML, CSS, Vanilla JavaScript, Chart.js and browser Local Storage. Kiro specifications document requirements, design, tasks and verification planning. Input validation, storage error handling and a chart fallback address common failure conditions.
+
+**Result:** The source implementation covers the four core MVP components (transaction entry, transaction list, total spending and category chart) and all five optional features (custom categories, monthly summaries, sorting, spending limits and light/dark mode). The brief required three of the five optional challenges. This is an educational project, not paid client work; implementation coverage and planned QA are not proof of independently passed runtime tests.
+
+**Evidence:** [Source repository](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan) · [Kiro specifications](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan/tree/main/.kiro/specs/expense-budget-visualizer) · [Project demo](https://reltroner.github.io/CodingCamp-23November26-ReiRaidan/)
+
 ## Additional Project Perspective: ERP & B2B Communication
 
 For **Tradixa Retail Management System** (Jun–Sep 2026), I mapped retail ERP concepts—inventory, warehousing, procurement, payments, and finance—into specific business problems for discovery and affiliate communication. This was a **business architecture and enablement engagement**, not a claim to have built the Tradixa product.
@@ -76,10 +99,10 @@ For **Tradixa Retail Management System** (Jun–Sep 2026), I mapped retail ERP c
 
 | Area | Technologies and practices |
 | --- | --- |
-| Frontend & content | Next.js, React, Astro, TypeScript, JavaScript, Tailwind CSS, MDX, accessible navigation |
+| Frontend & content | Next.js, React, Astro, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, MDX, Chart.js, browser Local Storage, accessible navigation |
 | Data engineering | Python, SQL, deterministic source comparison, provenance, Zod / JSON Schema, ECharts |
 | APIs & platform | REST, read-only MCP, Laravel, PHP, Cloudflare Pages/Workers, GitHub Actions, Docker |
-| Quality & delivery | Node tests, Python tests, Playwright, source validation, reproducible builds and release verification |
+| Quality & delivery | Node tests, Python tests, Playwright, source validation, reproducible builds, release verification, Kiro-assisted specification and QA planning |
 | Additional professional exposure | Keycloak, OIDC/SSO, identity boundaries, Kubernetes/Rancher integration debugging |
 
 These skills are supported by different projects and roles; the **LMS-FE case study above is intentionally limited to course content and frontend UX**.
@@ -95,7 +118,23 @@ These skills are supported by different projects and roles; the **LMS-FE case st
 
 **Universitas Andalas** — Information Systems coursework (no degree claim).
 
+**Harisenin.com** — Full-Stack Developer Bootcamp, Batch 22 (in progress, as of December 2026).
+
+**RevoU** — Intro to Software Engineering, one-week Coding Camp, Batch 23 November 2026. Certificate of Attendance issued November 27, 2026 (CCSE-231126-01-1-00043). [Educational project](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan).
+
+![RevoU Intro to Software Engineering certificate of attendance awarded to Raidan Malik Sandra on November 27, 2026.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/screenshot-revou-minicourse.webp)
+
 **Codepolitan** — Developing an HRIS System with Laravel 12, May 2025. [Certificate](https://www.codepolitan.com/c/T250HUZ/).
+
+**Codepolitan** — Directory Listing App Development, course completion on March 10, 2025. [Certificate](https://www.codepolitan.com/c/YUJTFWX/).
+
+![CODEPOLITAN Directory Listing App course completion certificate awarded to Rei Reltroner on March 10, 2025.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/direktori-listing.webp)
+
+**Kelas DiGi** — YouTube Career Blueprint, national workshop participation.
+
+![Kelas DiGi national workshop participation certificate for YouTube Career Blueprint awarded to Rei Reltroner.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@c07faa4e575eae14722eeea215c67f482b76a123/landing-page-resource/images/rei-kelas-digi.webp)
+
+These certificates document learning milestones and participation; they are not evidence of paid client engagements or professional licensure.
 
 ## Roles & Collaboration
 
@@ -107,6 +146,6 @@ Open to **Full-Stack Engineer**, **Frontend / Platform Engineer**, **Data / Obse
 - **Website:** [reltroner.com](https://www.reltroner.com)
 - **GitHub:** [Reltroner](https://github.com/Reltroner) · [reltronersk](https://github.com/reltronersk)
 - **LinkedIn:** [Rei Reltroner](https://www.linkedin.com/in/rei-reltroner-a3a7b8173/)
-- **Project evidence:** [Statistics](https://github.com/Reltroner/reltroner-statistics) · [Studio](https://github.com/Reltroner/reltroner-studio) · [LMS-FE](https://github.com/Reltroner/LMS-FE) · [HRM](https://github.com/Reltroner/reltroner-hr-app)
+- **Project evidence:** [Statistics](https://github.com/Reltroner/reltroner-statistics) · [Studio](https://github.com/Reltroner/reltroner-studio) · [LMS-FE](https://github.com/Reltroner/LMS-FE) · [HRM](https://github.com/Reltroner/reltroner-hr-app) · [RevoU project](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan)
 
-**CV version:** Updated one-page *Raidan_Sandra_CV_Problem_Solution_Result_2026.pdf* (November 2026). The previous Canva edit link is not presented as the updated PDF.
+**CV version:** December 2026 one-page ATS CV, including the RevoU attendance certificate. Contact me for the current copy; the earlier Canva edit link is not presented as the updated CV.
