@@ -81,6 +81,10 @@ The figures above are pinned-baseline and documented local-test results, **not**
 
 **Evidence:** [Source repository and deployment guide](https://github.com/Reltroner/reltroner-hr-app) · **[Live deployment](https://hrm.reltroner.com/)**
 
+![Historical Reltroner HRM roles management interface showing the role list, search and view, edit and delete actions.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@12e59ad1686d98289eccccd932732f2d83c7b990/landing-page-resource/images/screenshot-project-hrm-dulu.jpg)
+
+*Historical interface screenshot: the Roles module with role management controls and navigation to other HR workflows. This illustrates an earlier version, not the current deployment state.*
+
 ### 05 | Expense & Budget Visualizer — RevoU Coding Camp (Educational Project)
 
 **Problem:** Individual expense records can make it difficult to understand spending patterns and monthly limits.
@@ -90,6 +94,10 @@ The figures above are pinned-baseline and documented local-test results, **not**
 **Result:** The source implementation covers the four core MVP components (transaction entry, transaction list, total spending and category chart) and all five optional features (custom categories, monthly summaries, sorting, spending limits and light/dark mode). The brief required three of the five optional challenges. This is an educational project, not paid client work; implementation coverage and planned QA are not proof of independently passed runtime tests.
 
 **Evidence:** [Source repository](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan) · [Kiro specifications](https://github.com/Reltroner/CodingCamp-23November26-ReiRaidan/tree/main/.kiro/specs/expense-budget-visualizer) · [Project demo](https://reltroner.github.io/CodingCamp-23November26-ReiRaidan/)
+
+![Expense & Budget Visualizer in dark mode showing the monthly expense summary, transaction entry form and category distribution pie chart.](https://cdn.jsdelivr.net/gh/Reltroner/reltroner-studio-resource@12e59ad1686d98289eccccd932732f2d83c7b990/landing-page-resource/images/screenshot-project-minicourse-revou.webp)
+
+*Interface screenshot: monthly spending summary, transaction input and category distribution in dark mode. The displayed amounts illustrate the interface, not a financial outcome or independently verified QA result.*
 
 ## Additional Project Perspective: ERP & B2B Communication
 
