@@ -76,6 +76,7 @@ This realization eventually placed him at the center of investigations involving
 - Intelligence Analyst
 - Information Recovery Specialist
 - Cyber Warfare Expert
+- Hacker and Hijacker (underworld operations)
 - Underworld Research Operator
 - Independent Investigator
 - Founder of The Burrow
@@ -128,21 +129,22 @@ The study of truths that once existed but have been partially removed from colle
 
 # III. PHYSICAL APPEARANCE
 
-Sterling maintains a practical and deliberately understated appearance.
+Sterling maintains a practical and deliberately understated public appearance. His creator-established visual reference defines his recognizable default character design, consistent with the Bounty Hunter Team's adult, relatively tall, athletic and well-groomed visual direction.
 
-## Characteristics
+## Characteristics and Default Outfit
 
-- Medium height
-- Slim build
-- Dark brown hair
-- Gray-blue eyes
-- Casual field attire
-- Scout uniform without insignia
-- Frequently carries notebooks and portable devices
+- Handsome adult face with a composed, observant expression
+- Athletic, proportionate build and neatly swept-back light-to-medium brown hair
+- Brown, long-sleeved scout shirt with rolled sleeves and chest pockets
+- Dark scout neckerchief secured with a ring; name identification is not a rank insignia
+- Dark trousers and a dark wristwatch
+- Frequently carries notebooks and portable devices when the mission requires them
 
-Unlike many intelligence professionals, Sterling makes no effort to appear intimidating.
+The scout attire is his signature everyday outfit, not a uniform reserved exclusively for missions or a claim to official scout rank. It allows him to participate naturally in Stelpadland's ordinary scout activities and national cultural traditions. Mission-appropriate clothing may vary without replacing this visual identity.
 
-His greatest advantage often comes from being underestimated.
+Sterling does not need to appear intimidating in ordinary public life. Within the underworld, however, he is a mysterious, feared and dangerous hacker and hijacker. His reputation comes from his capabilities, knowledge and activities, not from conspicuous clothing. His understated appearance and formidable underworld reputation are complementary rather than contradictory.
+
+The visual reference establishes appearance and clothing direction, not exact height, weight, age, eye color, hair-color specification or Earth ethnicity.
 
 ---
 
@@ -197,6 +199,12 @@ His early years were spent exploring:
 - Neglected records
 
 These experiences eventually led him toward the Forgotten Trails Network.
+
+## Public Scout Life and the Underworld
+
+Sterling is aware that Stelpadland is infested by Henchoway network nodes. His principal working and survival environment is the country's concealed underworld, where he deals with black markets, illicit trade, shadow economies and competing information interests. He continues to interact with ordinary Stelpadland citizens through the authentic national scout tradition.
+
+Living primarily within hidden networks helps Sterling preserve his ability to operate and survive amid Henchoway's infiltration. This does not make all scouts, all citizens or the preservation-oriented Forgotten Trails Network members of Henchoway, nor does it establish every underground participant as a criminal. Sterling's activities and reputation remain distinct from the country's public identity.
 
 ---
 
@@ -355,13 +363,13 @@ This framework became instrumental during later investigations into Nytherion.
 
 ---
 
-# XI. RELATIONSHIP WITH DELWYN HUNSON
+# XI. RELATIONSHIP WITH DELWYN HARPER
 
 ## Complementary Investigators
 
 Sterling and Delwyn approach problems from opposite directions.
 
-### Delwyn Hunson
+### Delwyn Harper
 
 - Challenges systems directly
 - Acts quickly
@@ -380,6 +388,14 @@ A common saying among their allies states:
 > Sterling finds the door before anyone knows it exists.
 
 Their contrasting methods make them highly effective partners.
+
+## First Encounter and First Trusted Friendship
+
+In Season 4, *The Underground Years*, Sterling first encounters [Delwyn Harper](delwyn-harper.md) within the underground environment of **Scotpaders Province, Stelpadland**. Delwyn's independent investigation has disturbed a Henchoway trail that Sterling recognizes as valuable for information, access and potential operational profit. Their initial cooperation is transactional and serves their separate objectives; neither is a Reltronland operative at this point.
+
+As their partnership develops, reliability and mutual respect become the foundation for something more personal. **From Delwyn's perspective, Sterling becomes the first person he genuinely trusts and regards as a friend after the murder of Garren Harper and the collapse of his earlier social world.** This friendship is earned through their developing partnership rather than being present from the first encounter. It does not erase either man's independent motivations.
+
+Later in Season 4 they travel to **Paintreist, Pencilfania**, where they meet Redley Ris in a large public metropolitan mega-mall. The exact site of the first Delwyn–Sterling encounter within Scotpaders is not established; the Evercotage-associated Whisper Market is not assumed to be that site. See the [series master narrative](../series/the-abyss-of-comfort.md).
 
 ---
 
@@ -429,7 +445,7 @@ The case becomes a cornerstone of Sterling's later theories regarding narrative 
 
 During Season 15, Sterling joins:
 
-- Delwyn Hunson
+- Delwyn Harper
 - Redley Ris
 - Barry Heathrow
 

@@ -187,6 +187,8 @@ No official coordinates are recorded.
 
 The market constantly relocates.
 
+**Season 4 continuity:** The Whisper Market is associated with Evercotage. Delwyn Harper's first encounter with Sterling Logger takes place in the underground environment of Scotpaders Province, as established in [*The Abyss of Comfort*](../series/the-abyss-of-comfort.md). No precise meeting site has been established; the market's mobility does not itself establish that either character met the other at the Whisper Market.
+
 Entry requires:
 
 - Specific clues

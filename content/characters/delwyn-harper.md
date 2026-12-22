@@ -163,6 +163,23 @@ He reaches Astralis through refusal:
 
 ---
 
+## Physical Appearance and Default Outfit
+
+Delwyn's creator-established visual reference defines his recognizable default character design. He is a handsome adult man with a relatively tall, athletic and proportionate build, neatly styled dark hair and a focused expression, consistent with the shared Bounty Hunter Team visual direction.
+
+His signature everyday outfit consists of:
+
+- A deep-green and dark checkered long-sleeved shirt, typically with rolled sleeves
+- Dark jeans
+- Brown boots
+- A dark wristwatch
+
+The checkered shirt is his primary recurring visual identity, distinct from Sterling's brown scout attire. He may use different protective or mission-specific clothing when circumstances require it. The firearm depicted in the reference is field equipment, not a required component of his everyday costume or a specification of its make or model.
+
+The reference does not establish numerical body measurements, exact age, eye or hair-color specifications, or Earth ethnicity.
+
+---
+
 ## Narrative Classification
 
 **Primary Protagonist**
@@ -521,24 +538,21 @@ At this stage, Delwyn loses any remaining expectation that Pencilfania’s insti
 
 ## Season 4 — *The Underground Years*
 
-Delwyn relocates to **Paintreist**, the capital of Pencilfania.
+### Scotpaders, Stelpadland — Meeting Sterling
 
-He survives anonymously by:
+After becoming a hunted fugitive, Delwyn moves toward **Scotpaders Province, Stelpadland**, where his investigation of Henchoway continues in the underground environment. Across this period, he survives anonymously through ordinary jobs, inexpensive rooms, a hidden safehouse and covert procurement of equipment, while investigating Reltronland's diplomatic presence; these survival activities do not establish a more precise location for the first encounter.
 
-- Working ordinary jobs
-- Renting inexpensive rooms
-- Building a hidden safehouse
-- Secretly purchasing weapons and equipment
-- Investigating Reltronland’s diplomatic presence
+He first meets **[Sterling Logger](sterling-logger.md)**, a Stelpadland hacker, intelligence specialist and black-market operator, after his investigation disturbs a Henchoway trail that Sterling believes has information and operational value.
 
-During this period, he meets:
+Their partnership initially serves separate interests. Delwyn seeks the truth; Sterling sees value in information, access and opportunity. As their cooperation develops into mutual respect, Sterling becomes the first person Delwyn genuinely trusts and considers a friend after Garren's murder and the collapse of his former social world. Delwyn and Sterling remain independent actors, not Reltronland operatives, allies or institutional partners. The exact site of their first meeting within Scotpaders remains unspecified.
 
-- **Sterling Logger**, a black-market arms broker and intelligence specialist from Stelpadland
-- **Redley Ris**, a diplomat representing Reltronland
+### Paintreist, Pencilfania — Meeting Redley
+
+Later in the season, Delwyn and Sterling travel together to **Paintreist**, the capital of Pencilfania, where they meet **Redley Ris**, a diplomat representing Reltronland, inside a massive public metropolitan mega-mall. This marks the beginning of their direct human contact with Reltronland, not an immediate institutional alliance.
 
 Redley reveals that Reltronland has been observing the situation for much longer than Delwyn realizes.
 
-For the first time, Delwyn understands that Garren’s murder is connected to a conflict larger than Pencilfania.
+Delwyn recognizes that Garren’s murder is connected to a conflict larger than Pencilfania. The geographical progression from Scotpaders' underground to Paintreist's public metropolitan setting follows the [series master narrative](../series/the-abyss-of-comfort.md).
 
 ---
 
@@ -1069,7 +1083,9 @@ Delwyn’s loyalty to his father is expressed through a refusal to let the truth
 
 ## Sterling Logger
 
-Founding teammate and operational counterbalance.
+Founding teammate, operational counterbalance, and Delwyn's first genuinely trusted friend after the murder of Garren Harper and the collapse of his former social world.
+
+Their first encounter in Scotpaders begins as a transactional partnership, not immediate emotional intimacy. Sterling earns Delwyn's trust through developing cooperation and mutual respect. The friendship matters precisely because Delwyn had lost his earlier sense of social trust; it does not undo his permanent personality change or make later trust automatic.
 
 Sterling and Delwyn approach problems differently:
 
