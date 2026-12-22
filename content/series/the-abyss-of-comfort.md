@@ -4,7 +4,7 @@ description: "Master narrative through planned Season 44: six women’s genuine 
 image: "/images/the-abyss-of-comfort.webp"
 author: "Rei Reltroner"
 date: "2026-09-02"
-lastUpdated: "2026-11-12"
+lastUpdated: "2026-12-23"
 published: true
 category: "Series Architecture"
 world: "Asthortera"
@@ -616,7 +616,8 @@ Core Theme: Isolation creates global awareness.
 ### Development
 Delwyn remains isolated and operates outside any alliance with Reltronland or other major institutional powers. His investigation continues to focus on discovering Henchoway’s hidden network, especially the locations and structure of its operational nodes.
 The season begins in the underground environment of Scotpaders, Stelpadland, where Delwyn’s investigation attracts the attention of Sterling Logger. Sterling is a hacker expert and underworld operator with his own interests in information, access, and illicit networks. He approaches Delwyn not out of loyalty, but because Delwyn’s investigation has disturbed a trail that Sterling believes can be converted into information and operational profit.
-Their first relationship is therefore transactional: Delwyn needs Sterling’s technical and underground capabilities, while Sterling needs access to the Henchoway trail that Delwyn is uncovering. Mutual usefulness gradually develops into mutual respect.
+Their first relationship is therefore transactional: Delwyn needs Sterling’s technical and underground capabilities, while Sterling needs access to the Henchoway trail that Delwyn is uncovering. Mutual usefulness gradually develops into mutual respect. **From Delwyn's perspective, Sterling becomes the first person he genuinely trusts and regards as a friend after Garren Harper's murder and the collapse of his former social world.** This is earned through the developing partnership, not immediate trust at their first encounter. It does not restore Delwyn's former cheerful personality or erase the characters' independent motivations.
+Sterling's principal working and survival environment is Stelpadland's underworld of black markets, illicit trade and shadow economies; he recognizes the presence of Henchoway nodes within his own country. His ordinary scout participation and recognizable brown scout attire remain authentic to Stelpadland's public cultural tradition. His understated public appearance is compatible with his mysterious, feared and dangerous reputation as an underworld hacker and hijacker.
 At this stage, Delwyn and Sterling have no operational relationship with Reltronland. Reltronland exists only as a distant geopolitical reference connected to the information surrounding Garren Harper’s investigation; it does not yet function as Delwyn and Sterling’s institutional sponsor, ally, or operational base.
 Near the end of the season, their investigation leads them back to Paintreist, the capital of Pencilfania, where they encounter Redley Ris, a diplomat representing Reltronland, inside a massive metropolitan mega-mall. The mall functions as a deliberate contrast to the underground environment of Scotpaders: bright, crowded, public, legitimate, and far removed from the isolated world in which Delwyn and Sterling have been operating. Redley becomes the first direct human connection between their isolated underground investigation and the wider geopolitical world.
 ### Climax
@@ -626,7 +627,7 @@ Delwyn realizes that his personal tragedy belongs to a civilizational struggle, 
 ### Bridge
 Action, intelligence, and diplomacy can now form a team—but only after the characters cross the gap between isolated survival and deliberate cooperation.
 ### Continuity Note
-Season 4 is intentionally split between two distinct geographic and narrative environments. Scotpaders, Stelpadland is the true underground setting where Delwyn first meets Sterling and where their transactional partnership develops. Paintreist, Pencilfania is a later Season 4 destination where Delwyn and Sterling encounter Redley in a public metropolitan setting. Paintreist is therefore not the underground location of Season 4 and must not be described as such elsewhere in the series architecture.
+Season 4 is intentionally split between two distinct geographic and narrative environments. Scotpaders, Stelpadland is the true underground setting where Delwyn first meets Sterling and where their transactional partnership develops. Paintreist, Pencilfania is a later Season 4 destination where Delwyn and Sterling encounter Redley in a public metropolitan setting. Paintreist is therefore not the underground location of Season 4 and must not be described as such elsewhere in the series architecture. The precise encounter site within Scotpaders has not been established; [Whisper Market](../places/stelpadland-hidden-networks.md) is associated with Evercotage and is not automatically the meeting location.
 At this point, Delwyn and Sterling remain independent actors. Their contact with Reltronland begins only through Redley’s appearance at the end of Season 4; they are not yet Reltronland operatives, institutional partners, or beneficiaries of Reltronland’s direct influence.
 
 ---
@@ -7057,6 +7058,15 @@ The final visual cross-cut is deliberately restrained: Hana's unfinished enginee
 
 **Canon boundary:** These are visual artistic directions, **not exact numerical heights, weights, ages, eye colors, hair colors, Earth ethnicities or race classifications in Asthortera**. "Baby face" means a youthful-looking **adult**, not a minor. Korean/Nordic are Earth-based *aesthetic references*, not new nation/species lore. Appearance creates neither moral superiority nor romantic consent, privileged information access, forgiveness or a guaranteed relationship.
 
+### Cross-Season Signature Character Outfits — Delwyn and Sterling
+
+The creator's December 2026 character reference images establish each man's primary recurring adult visual identity across seasons, subject to appropriate mission-specific clothing:
+
+- **[Delwyn Harper](../characters/delwyn-harper.md):** athletic and neatly groomed, dark hair; deep-green and dark checkered shirt with rolled sleeves, dark jeans, brown boots and a dark wristwatch. The firearm in the reference is field equipment, not an immutable costume element.
+- **[Sterling Logger](../characters/sterling-logger.md):** athletic and neatly groomed, swept-back light-to-medium brown hair; brown scout shirt with chest pockets and rolled sleeves, dark neckerchief secured by a ring, dark trousers and a dark wristwatch. The attire reflects authentic Stelpadland scout participation; it does not confer rank. His understated public identity coexists with his feared underworld reputation.
+
+These are the characters' default signature designs, not numerical biometric specifications, Earth ethnicities or a restriction against context-appropriate attire. They do not alter the established visual identities of the other bounty hunters.
+
 ### ACT I — Dinner Without a Throne
 **Aurora Crystal Palace, Aurorasia.** The evening after Season 43's unresolved consequences, the disclosed House of Valethra family shares a private dinner: **Queen Valethra Seraphine Lunara**, Royal Consort, eldest daughter (Hana's mother), biological son (Hana's uncle), eldest daughter's astronomer/astrology-practicing husband (Hana's father), and Hana. The working names **Aelvion Caerenth, Lysera Seraphine Lunara, Caelrion Seraphine Lunara and Eryndor Vaelith** remain provisional under [House of Valethra](house-of-valethra.md); no mysterious additional family branches are exposed by default.
 
@@ -9054,7 +9064,7 @@ Their first meeting belongs in Scotpaders, Stelpadland's underground environment
 | Field risk | Technical and underground access |
 | Initial motive: truth | Initial motive: utility/profit/opportunity |
 
-Their relationship begins transactionally. Delwyn needs capabilities Sterling possesses; Sterling sees value in the trail Delwyn has disturbed. Trust can develop later through repeated evidence of reliability. This preserves the independent motivations of both characters.
+Their relationship begins transactionally. Delwyn needs capabilities Sterling possesses; Sterling sees value in the trail Delwyn has disturbed. Trust develops through repeated evidence of reliability: Sterling becomes Delwyn's first genuinely trusted friend after the death of Garren Harper and the collapse of his earlier social world. Their friendship is a personal milestone, not an original motive for the meeting or a restoration of Delwyn's pre-tragedy personality. This preserves the independent motivations of both characters.
 
 ## 7. Scotpaders → Paintreist: Expansion of Narrative Scale
 
