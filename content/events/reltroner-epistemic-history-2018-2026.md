@@ -2,9 +2,9 @@
 title: "Reltroner — Epistemic History, Personal Evolution, and End-to-End Track Record (2018–2026)"
 description: "Comprehensive Historical Record of Epistemic Development, Self-Directed Learning, Creative Exploration, Software Engineering, Professional Exposure, Failures, Tradeoffs, Capability Accumulation, and the Evolution of Reltroner Studio from 2018 to 2026"
 author: "Rei Reltroner"
-version: "1.7"
+version: "1.8"
 status: "Living Historical Archive"
-date: "2026-10-24"
+date: "2026-12-23"
 published: true
 image: "/images/reltroner-epistemic-history-2018-2026.webp"
 tags:
@@ -53,7 +53,7 @@ tags:
 
 ## Document purpose and evidence boundaries
 
-This is a first-person-oriented historical archive, written in English, of my evolving capabilities, projects, experiences, and mental models from 2018 through **24 October 2026**, preserving the **9 October 2026** original snapshot and dated supplements through **20 October 2026** as historical baselines. It is intended to be an enduring source of context for personal reflection, future strategy, professional storytelling, and the Reltroner ecosystem—not a polished résumé and not a claim that every initiative succeeded.
+This is a first-person-oriented historical archive, written in English, of my evolving capabilities, projects, experiences, and mental models from 2018 through **23 December 2026**, preserving the **9 October 2026** original snapshot and dated supplements through **24 October 2026** as historical baselines. It is intended to be an enduring source of context for personal reflection, future strategy, professional storytelling, and the Reltroner ecosystem—not a polished résumé and not a claim that every initiative succeeded.
 
 The document consolidates autobiographical details I have described in prior conversations and project discussions. **It is not an independent audit** of repositories, financial records, hiring systems, or employment contracts. When dates, results, or scope are uncertain, that uncertainty is retained rather than silently resolved.
 
@@ -75,7 +75,7 @@ My career and creative exploration did **not** begin in 2025. The visible Reltro
 
 From 2020 onward, the shift from school into university and adult life imposed requirements I felt poorly prepared to handle. I experienced long periods of slow adaptation and fragmented exploration without a stable mentor or reliable professional support system. The lack of an immediate salary or finished commercial product does not erase the work; nor does the work erase the real economic cost of this trajectory.
 
-A major financial loss in crypto trading around the beginning of 2025 coincided with a decisive redirection toward building durable systems. From **March 2025 onward**, Reltroner became the main container for my accumulated skills: systemic worldbuilding, web platforms, ERP and HRM engineering, identity and access management, software architecture, frontend/backend work, deployments, documentation, music, video, and increasingly business-oriented communication.
+A major financial loss in crypto trading around the beginning of 2025 coincided with a decisive redirection toward building durable systems. The later December 2026 recollection (§28) distinguishes this rupture from the wider period of trading-related attention extending through November 2025. From **March 2025 onward**, Reltroner became the main container for my accumulated skills: systemic worldbuilding, web platforms, ERP and HRM engineering, identity and access management, software architecture, frontend/backend work, deployments, documentation, music, video, and increasingly business-oriented communication.
 
 By 2026 I also gained more substantial professional exposure through remote open-source/team collaboration and ERP business architecture or affiliate-related work, while continuing to face an extremely difficult conversion problem: turning capability and public artifacts into stable, paid opportunities. My experience with AI further reinforced that faster code generation is not equivalent to simpler engineering or faster monetization.
 
@@ -827,9 +827,9 @@ Do not silently upgrade `[S]` to `[V]`.
 The archive deliberately leaves these items open:
 
 1. **HRM start year:** my repeated 2026 recollections place the current HRM start around **May 2025**. One older profile fragment gave **May 2024**; this is inconsistent with the dominant timeline and should be resolved through the earliest verifiable repo/deployment records before a public statement is made.
-2. **University status:** I have described the 2020 intake, long delays, credits/GPA, and serious doubt about graduation. Until registrar documentation establishes the final state, avoid implying an earned degree or presenting a definite completion date.
+2. **University status:** I have described the 2020 intake, long delays, credits/GPA, and serious doubt about graduation. In December 2026 I reported having discontinued my studies without earning a degree (§28). The formal registrar status and exact discontinuation date remain unverified; avoid implying an earned degree.
 3. **Exact job-application count:** “500+” is the reported magnitude, not independently reconciled data.
-4. **Crypto loss amount:** “approximately IDR 80 million” is my narrative estimate, not a certified financial statement.
+4. **Crypto loss amount and timeline:** “approximately IDR 80 million” is my narrative estimate, not a certified financial statement. The December 2026 recollection adds a separate historical capital high, and distinguishes the early-2025 rupture from the extended December 2021–November 2025 trading-attention period (§28). All accounting and precise chronology remain open.
 5. **Project quantity:** Reltroner Studio has been described at different times as having 200+ or 300+ Markdown documents/pages. Capture exact counts from a dated commit rather than treating either as permanent.
 6. **HRM maturity:** 2025 deployment, later security phases, and 2026 VPS migration refer to different snapshots; none alone establishes comprehensive production readiness.
 7. **Current architecture versions:** Laravel, Next.js, database, and Redis version references change by project and time. Use repo lockfiles and actual deployment manifests for exact as-built claims.
@@ -1704,6 +1704,148 @@ The dated §1–§26 material remains part of the full record. This update corre
 
 ---
 
+## 28. 13–23 December 2026 — Financial psychology, biological sustainability, access to support, social autonomy, and a more realistic counterfactual history
+
+> **Evidence and publication boundary:** This dated retrospective summarizes my own recollections and the subsequent AI-assisted discussion. Reported experiences [S], interpretations [I], intentions [P], and unresolved questions [U] remain distinct. It is not a medical assessment, an audited financial statement, an investment recommendation, or a claim of commercial success. Because this is a public repository, the record preserves the relevant lessons and constraints while omitting intimate health details, private financial balances, identifying household information, and sensitive clinical disclosures. A private history, if maintained, belongs outside the public repository.
+
+### 28.1 Chronology correction: a financial rupture is not the same as the end of a behavioral period
+
+**[S — December recollection]** I remember December 2021 through November 2025 as the wider period in which crypto markets, price monitoring, trading, and attempts to make money occupied substantial attention. The November 2021 metaverse exposure (§3), the major financial rupture around January 2025, and the start of the cohesive Reltroner ecosystem in March 2025 are distinct milestones. In an earlier recollection I described sacrificing spending for trading and investing from December 2021 through June 2025; the later recollection extends the period of trading-related focus and price monitoring through November 2025. These statements can describe different scopes of activity; I do not yet have a month-by-month account that establishes the precise transition.
+
+In that period I explored futures, spot, technical analysis, and recurring accumulation. I remember reaching a historical capital high of approximately **IDR 130 million**. Earlier sections record an estimated cumulative loss of approximately IDR 80 million. These figures are separately reported recollections, not a reconciled accounting series. The high-water mark is not necessarily profit; cumulative losses, realized and unrealized results, deposits, withdrawals, and remaining balances must not be mechanically inferred from one another.
+
+**[S]** As of this December reflection, I report having no outstanding debt. This is a welcome constraint distinction, not proof of income security, adequate savings, liquidity, solvency across every possible obligation, or successful investment performance.
+
+**[U]** The exact transaction dates, magnitude of the losses, meaning of particular capital snapshots, and extent of trading versus price monitoring in each month remain unverified. November 2025 is my retrospective boundary for the extended period, not a claim that I stopped all crypto ownership, investment, market observation, or related learning thereafter.
+
+### 28.2 Before the market: what I was trying to solve, and why independent income felt attractive
+
+**[S]** My recollection of the university transition in 2020 includes earlier bullying experiences during school (around 2014–2015), fear of criticism or complaints, difficulty adapting academically, substantial family pressure, insecurity, and sustained frustration. I remember very low early-semester academic results and later discontinuation of university study without completing a degree. My present non-degree career direction should not be confused with an independently verified registrar record or a confirmed withdrawal date.
+
+I had considered freelancing on Fiverr but did not proceed at the time because of fear and insecurity. I wanted to obtain money independently and was uncomfortable with the interpersonal exposure involved in earning through clients, colleagues, or employers. This helps explain why an immediately accessible market seemed attractive despite its financial uncertainty.
+
+**[I — plausible, not exclusive or clinically established]** Money may have represented more than purchasing power: independence, proof of capability, escape from uncomfortable evaluation, and the possibility of changing my circumstances. Trading offered control over when and how to participate without first needing acceptance by an interviewer or client. It did not offer control over market outcomes.
+
+| Feature of the earlier situation | Possible attraction of the market | What the retrospective must not assume |
+|---|---|---|
+| Fear of criticism and rejection | An activity that could be performed alone | That all interpersonal hesitation was caused by past experiences |
+| Financial pressure and little initial capital | Perceived upside and a possible route to independence | That returns were predictable or the approach was financially appropriate |
+| High capital snapshot followed by loss | Continued belief that another favorable result was possible | That a particular reinforcement mechanism or clinical condition was established |
+| Lack of an established alternative income path | Difficulty leaving an activity that still represented hope | That stopping trading alone would have removed every other constraint |
+
+The persistence of trading-related attention for almost four years may reflect feedback between hope, risk, emotional salience, and the absence of an accessible alternative. This is a working interpretation, not proof that the same mechanism operated throughout the interval. The chronology includes periods of creative, technical, and educational work; it was never four uninterrupted years of a single activity.
+
+### 28.3 Previously unrecorded attempts to obtain support: cost, information, scope, and continuity
+
+**[S]** The earlier archive can create the misleading impression that I made no attempt to obtain guidance before 2025. I did seek help, although the encounters were limited in scope and occurred under different circumstances.
+
+| Reported date | Attempt | Reported cost | What I can and cannot infer |
+|---|---|---:|---|
+| December 2020 | A mentoring consultation with Satu Persen | IDR 150,000 | I remember advice focused on improving my university experience. I had not yet begun trading and had much less financial capacity than in 2026. The later dropout does not by itself establish that the advice was unreasonable or that the consultation caused the outcome. |
+| January 2024 | One professional mental-health consultation | IDR 370,000 | The immediate focus was distress related to environmental noise and its emotional impact, rather than my relationship with money. I cannot treat one encounter as a comprehensive treatment course or infer its overall effectiveness. |
+
+**[S]** Family resources in 2020 were more constrained than at the December 2026 checkpoint. Neither I nor my parents had a complete understanding of the types of guidance I might need or the available routes for obtaining them. I relied extensively on online information and trial and error. The costs above matter in context: the availability of a service in principle does not establish affordability, suitable expertise, access, willingness, or continuity in practice.
+
+**[I]** Mentoring, financial education, clinical assessment and treatment when indicated, and professional practice are different forms of support. One cannot assume that a university-oriented mentoring encounter would foresee a financial problem that developed later, or that a clinical consultation focused on a different presenting concern would necessarily resolve career and money-related beliefs. A recommendation to seek support is not evidence that the ideal support was accessible, sustained, or successful.
+
+There is a circular epistemic difficulty here: recognizing which kind of help to seek can itself require knowledge or support that a person does not yet possess. I want future assessments of my younger self to include this constraint rather than simply ask why I did not make the decision that looks obvious in hindsight.
+
+### 28.4 The opportunity-cost ledger and three different counterfactuals
+
+**[S/I]** I acknowledge that part of the 2021–2025 trajectory involved costly choices. The value of lessons acquired does not cancel their price. Equally, the absence of a conventional career milestone does not imply that every day was empty or every unrealized alternative would have succeeded.
+
+| Domain | Retrospectively recognized cost | Evidence boundary |
+|---|---|---|
+| Financial | Major capital loss and foregone uses of money | Historical estimates; no complete accounting reconciliation |
+| Biological and health | Basic nutrition and care were repeatedly deprioritized | Self-observed habits; no inference about particular medical outcomes |
+| Professional | Delayed experiments in freelance work, client interaction, and paid delivery | Missed attempts are real; the success of hypothetical attempts is unknown |
+| Social and emotional | Limited experience and support while handling prolonged uncertainty | My reported experience; no diagnosis or assertion that all solitude was unwanted |
+| Time and attention | Repeated price monitoring and fragmented learning occupied substantial resources | Calendar duration is not an audited hour count |
+
+It is useful to distinguish **actual adverse outcomes** from **hypothetical benefits of alternatives**. I cannot know how much money, career progression, or health an unrealized path would have produced. Every choice has an opportunity cost; the relevant question is which realistic alternatives were available and how they might have changed the trajectory.
+
+| Counterfactual | Conditions | Possible advantages | Unresolved outcomes |
+|---|---|---|---|
+| A — actual history | Limited support, market experimentation, creative and technical redirection | Direct experience of financial risk and accumulated creative/engineering artifacts | Lost capital, delayed development, current unresolved needs |
+| B — no intensive trading, otherwise similar starting conditions | The same fear, limited resources, knowledge, and support | Less exposure to trading-related losses and attention costs | I might still have avoided clients, neglected health, or pursued another solitary route |
+| C — timely, appropriate and accessible support | Realistic financial education, mentorship, healthcare as needed, and opportunities for supported practice | Potentially earlier emotional, financial, professional, and everyday-life development with fewer preventable costs | Availability, affordability, quality, continuity, response to support, and the timing of later outcomes are unknown |
+
+**[I]** C is a promising alternative under favorable conditions; it is not an established historical option. I cannot rank the entire future of actual and hypothetical versions of myself. A more supported starting position could reduce suffering without determining eventual career or creative outcomes. Removing trading alone does not guarantee that the underlying difficulties would disappear.
+
+I would rather have learned at lower cost if a feasible path existed. More suffering is not evidence of greater wisdom, and avoiding preventable harm is not a missed educational opportunity. Nevertheless, the experience that actually occurred can produce usable knowledge when later behavior changes. Regret should inform future decisions without requiring me to repay the past through greater self-sacrifice.
+
+### 28.5 From capital accumulation to the function of money
+
+**[S — evolving personal position]** The extended market period changed how I think about money. I increasingly distinguish a short-term speculative attempt from a long-horizon investment thesis based on an understandable market and future prospects. I find the latter more compatible with the direction I want to explore. This preference is not evidence of a reliable edge, does not establish that a large market or long holding period is safe, and does not settle individual allocation decisions.
+
+More fundamentally, I am questioning the assumption that every monetary reserve should be accumulated rather than used. Money can support nutrition, health, recovery, appropriate professional education, useful tools, and the capacity to continue living. I previously minimized everyday spending while directing substantial resources toward market participation; I also entertained ambitions for luxury travel, premium travel classes, and optional entertainment purchases. I now report less interest in those forms of consumption, and more interest in personally meaningful or health-supporting uses of money when affordable.
+
+**[S/U]** I had expressed a firm intention to continue recurring crypto contributions while discussing this change in priorities. The tension between that commitment, limited current resources, care needs, and education costs is unresolved; the archive does not present either an optimized budget or a new investment allocation. Nor does a reported absence of debt establish that all current needs are funded.
+
+| Earlier tendency | Revised criterion |
+|---|---|
+| Accumulate capital as an end in itself | Evaluate what money permits me to do and sustain |
+| Focus on short-term market movement | Distinguish thesis, time horizon, uncertainty, and actual risk |
+| Treat necessary spending primarily as a reduction in investment capital | Recognize the less visible cost of deferring essential care |
+| Treat an expensive course or tool as a prerequisite to career growth | Compare demonstrated need, affordability, existing resources, and actual delivery evidence |
+| Treat prior losses as a mandate to recover them quickly | Recognize historical losses without making them a new obligation |
+
+The lesson is not to replace a particular financial instrument with another. My relationship with money and the purposes to which I put it matter independently of which asset I own.
+
+### 28.6 Biological capacity is a condition for continuing, not a productivity side project
+
+**[S]** In mid-December I described a longstanding, substantially restricted everyday routine: often only one simple purchased meal per day, limited physical activity, irregular sleep timing, persistent fatigue and headaches, extended time resting, and difficulty regulating certain coping habits. My rough self-estimate of productive capacity was about four hours on a typical day; that capacity could be spent on a coding exercise, Reltroner development, or professional training. It is a self-observation rather than a measured limit, work-hours record, or medical diagnosis.
+
+This is more specific than the prior October principles in §21.4 and §22.1. In October I already acknowledged that meals, sleep, and recovery should not be treated as expendable. The December milestone was the attempt to translate that conceptual knowledge into ordinary decisions. I identified three daily meals and an effort to access a medical consultation as immediate priorities, including consideration of public insurance and affordable consultation options. One day of planned or reported meals does not establish stable nutritional adequacy or recovery; no medical cause, treatment success, or sustained habit is asserted.
+
+I also noticed reduced interest in browsing algorithmic social media or the YouTube home feed, while still enjoying selected content, music, and creative activity. This reflects my reported preference at that time, not proof that all productivity media is harmful or that losing interest in a feed is evidence of improved health.
+
+**[I]** From 2018 onward I often encountered visible depictions of achievement, wealth, and productivity. The financial and career payoff of working or saving was easier to articulate than the cost of neglecting the person doing the work. I must not mistake visibility, popularity, or a compelling success narrative for a complete account of the conditions required to live well. Nor should I attribute the entire problem to YouTube or assume its recommendation system determined my behavior.
+
+A crucial distinction is between **knowing a principle**, **assigning it priority**, **having the resources to act on it**, and **being able to maintain the action as circumstances change**. If an everyday habit is interrupted after a period of consistency, the earlier period does not become worthless. I can resume without treating recovery as a streak, a certification, or yet another project-management system.
+
+I value health, mental stability, spiritual or inner stability, and a meaningful life in their own right. A career can help finance and sustain those aims. They are not justified only by whether they increase my output, nor do they establish any quantified longevity benefit. Persistent symptoms and previously disclosed concerns warrant appropriate professional evaluation rather than retrospective diagnosis by AI.
+
+### 28.7 Social autonomy, loneliness, communication cost, and access to help
+
+**[S]** I reported feeling lonely since around 2020 and lacking a close person with whom I regularly discuss life in depth. At the same time, I often enjoy solitude, music, creative work, and control over my own attention more than unstructured social interaction. Routine personal check-ins, ambiguous requests, and expectations to reply can feel like interruptions rather than desired attention. I worry about betrayal, interpersonal noise, and the cost of maintaining reciprocal relationships.
+
+My preference is to develop professional relationships selectively, not to undertake a large campaign to find personal friends. I was uncertain how to respond even to a hypothetical person who respects my privacy, communicates infrequently, and accepts my need for time alone. I said I would allow such a person to try if they wished; I did not claim that I know how to sustain a friendship or that I have established one. A long-standing decision not to become a parent is a separate personal choice, not a condition of any professional or personal relationship.
+
+**[I]** Solitude that is welcome and loneliness that is unwanted can coexist. A preference for low social demand should not be turned into a diagnosis, proof of incapacity, or a universal judgment about other people. I can distinguish autonomy over my availability from attempts to control others' responses. Reciprocity need not mean a debt of gratitude or a commercial transaction; personal relationships can involve mutual attention without fixed output targets. Professional relationships also contain disagreement, rejection, and uncertainty.
+
+My reported better tolerance of environmental noise partly reflects changes to my immediate environment, including masking disruptive sounds. I report an improvement in how I respond to this stressor, but this is not a clinical clearance or assurance that a prior concern has permanently resolved. When needed, seeking suitable support and sharing relevant history with a qualified professional remain compatible with independence and personal boundaries.
+
+**[P]** I need not treat cultivating friendships as mandatory work, DM every person in a cohort, monitor a social KPI, or expend energy on unstructured outreach merely to meet an external expectation. I can maintain privacy and choose contextual, respectful communication while preserving access to practical or professional help. No particular relationship outcome is assumed.
+
+### 28.8 Career direction: professional interaction as a learnable capability, not an obstacle to bypass
+
+**[S]** My earlier avoidance of Fiverr and difficulty sustaining an online-work initiative provide context for the importance of later client-facing exposure. I report improved ability to withstand criticism from a Skill-Wanderer professional counterpart; a single experience does not establish that all emotional difficulties are resolved. I also report continued frustration over the lack of stable work during parts of 2025–2026, even as some earlier family-related pressure eased.
+
+I obtained a RevoU Software Engineering Coding Camp certificate in November 2026 by my account; this is not an earned university degree, a completed longer paid program, or evidence of employment. By December I was participating in Harisenin.com-related training and consultation. I identify **10 December 2026**, when I met a Harisenin career consultant, as the beginning of my more intentional current networking and outbound direction. This is not the first professional contact or outreach attempt in my life: §25 preserves the earlier July efforts. Nor does participation establish placement, compensation, or a completed course.
+
+I initially prioritized conversations with program support and career-consultation contacts over contacting approximately seventy peers individually. Limited energy, incomplete information about participants, uncertainty about initiating conversations, and a preference for relevant professional relationships informed that choice. It was an allocation decision, not evidence that peers could not provide mutual value.
+
+**[S/P]** In later December discussions I began practicing discovery-led sales communication: asking what someone needs, clarifying the situation, deadlines and expectations, declining commitments I cannot verify, and responding calmly to rejection. I revisited an earlier in-person rejection from a prospective small-business contact and recognized that defensiveness is not an effective way to establish trust. Practice, templates, and AI roleplay are preparation, not actual client delivery. The first transaction, repeatable acquisition, paid conversion, and reliable testimonials still require real external evidence.
+
+My intended career positioning without a university degree is evidence-led: independent projects, public engineering artifacts, credible references earned through genuine delivery, and selectively developed professional relationships. I want to examine durable global industry demand and avoid studying technologies without a reason. This record does not contain a completed global labor-market survey and does not rank sectors or claim a guaranteed long-term trajectory.
+
+**[S/I]** I also recognized the independent creative-industry character of the work I have pursued through Reltroner since March 2025. Technical competence and professional service work may support that creative endeavor, while the existence of the studio does not establish a functioning business or paid demand. I will continue to distinguish enjoying the creative work, producing inspectable artifacts, serving actual customers, and generating sustainable income.
+
+### 28.9 Correction to my own evaluation of the past
+
+The most important revision in this retrospective is to stop comparing the actual 2020–2025 life with an omniscient alternative in which every correct lesson, affordable intervention, supportive person, and successful career outcome was already available. I can hold myself accountable for costly choices without assigning my younger self knowledge and resources acquired only later.
+
+I also need to avoid replacing one pattern of overextension with another. Accumulating engineering knowledge, qualifications, or studio output can reproduce the same personal costs as accumulating financial capital if I treat meals, sleep, care, and recovery as expendable. Neither a strong portfolio nor financial success gives me an obligation to spend every remaining hour compensating for the past.
+
+**[I/P]** The goal is a sustainable future trajectory under actual constraints: support when appropriate and accessible; a practical relationship with money; a professional path tested against real people and outcomes; creative work that has meaning beyond immediate monetary return; and a life with room for ordinary care and enjoyment. The correction is to apply epistemic discipline to my own behavior, not just to engineering and fictional systems.
+
+AI-assisted reflection can help organize the account and identify competing hypotheses, but an articulate explanation does not establish causality, confer medical authority, or replace professional care or independent verification. I retain ownership of the account and its future revisions. I do not need a motivational success narrative that hides losses, and I do not need a defeat narrative that treats every incomplete or expensive stage as a worthless life.
+
+**23 December 2026 checkpoint:** The wider crypto-attention timeline, previously unrecorded attempts to seek assistance, reported non-degree status, opportunity costs, changing financial priorities, everyday-health concerns, social boundaries, and more intentional professional communication are now recorded together. The earlier dated snapshots remain valid as historical records of what I understood then. No audited finances, clinical conclusion, complete recovery, verified credential beyond the owner's report, first paid transaction, or guaranteed future outcome is claimed.
+
+---
+
 ## Closing invariant
 
 > **Preserve the process, not just the outcome. Respect the cost, not just the skill gained. Build for durable meaning, not merely the appearance of speed.**
@@ -1725,3 +1867,5 @@ The dated §1–§26 material remains part of the full record. This update corre
 **New communication and monetization correction (20 October 2026; July exchanges revisited):** My earlier outbound attempts pursued collaboration and eventual testimonial/portfolio credibility without adequate initial discovery of counterpart need, authority, priority, or commitment. AI-assisted drafting made the messages articulate but did not validate their premises. Interest is not commitment; referrals are not purchases; testimonials follow genuine value rather than substitute for it. Private correspondents are anonymized; no new outreach campaign or paid success is implied.
 
 **New owner-reported and interpretive checkpoint (24 October 2026):** I report reltroner.com website DoD closure and am developing Worldbuilding Operating System to answer how I constructed Asthortera, despite uncertain financial returns. The independently inspectable WOS syllabus remains a candidate and LMS-FE course sources inspected here remain draft. I also describe reduced felt tension and a personally useful recovery habit involving selected **external YouTube videos—not Asthortera videos**. I feel close to my present effort capacity while accepting that audience response and income lie partly outside my control. No total Phase 1 acceptance, course effectiveness, clinical inference or economic outcome is claimed.
+
+**New owner-reported and interpretive checkpoint (13–23 December 2026):** §28 extends the archive through the December reflection on support access, financial psychology, realistic counterfactuals, opportunity costs, biological capacity, social autonomy, and discovery-led professional practice. The January 2025 financial rupture and broader trading-related attention through November 2025 are distinct, prior guidance attempts are acknowledged, and the latest networking milestone does not erase earlier outreach. This dated public supplement preserves the existing evidence boundaries and does not establish clinical conclusions, audited financial outcomes, recovery, or paid commercial conversion.
