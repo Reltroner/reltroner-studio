@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -7,7 +8,7 @@ import gfm from "remark-gfm";
 import { decodeString } from "micromark-util-decode-string";
 import { isPublicContent } from "../lib/content/taxonomy.ts";
 import { COLLECTIONS, COLLECTION_ORDER } from "../lib/constants/collections.js";
-import { normalizeResourcePath, KNOWN_MISSING_NON_BLOCKING } from "../lib/assets/resource-paths.mjs";
+import { ARCHIVE_MAP, normalizeResourcePath, KNOWN_MISSING_NON_BLOCKING } from "../lib/assets/resource-paths.mjs";
 import { createResourceSnapshot, RESOURCE_ROOT, RESOURCE_REPOSITORY } from "./generate-resource-manifest.mjs";
 
 export { KNOWN_MISSING_NON_BLOCKING };
@@ -71,6 +72,14 @@ export async function auditResourceReferences(snapshot, { published = 0, referen
   const assets = new Map();
   const failures = [];
   for (const { value, sourcePath } of references) {
+    // Verify the local original independently of the upstream resource snapshot.
+    if (value === ARCHIVE_MAP.repositoryPath) {
+      const bytes = await fs.readFile(new URL(".." + ARCHIVE_MAP.repositoryPath, import.meta.url));
+      if (createHash("sha256").update(bytes).digest("hex") !== ARCHIVE_MAP.sha256) {
+        failures.push({ asset: value, sourcePath, reason: "Archive image checksum mismatch" });
+      }
+      continue;
+    }
     const logicalPath = normalizeResourcePath(value);
     if (!logicalPath) { failures.push({ asset: value, sourcePath, reason: "Unsafe or unauthorized resource reference" }); continue; }
     const explicitSha = value.match(new RegExp(`^https://cdn\\.jsdelivr\\.net/gh/${RESOURCE_REPOSITORY}@([a-f0-9]{40})/`, "i"))?.[1].toLowerCase();
