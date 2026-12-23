@@ -1,5 +1,5 @@
 import generated from './generated/first-party-manifest.json';
-import { normalizeResourcePath, historicalResourceSha, firstPartyResourceUrl, RESOURCE_REPOSITORY, RESOURCE_ROOT, KNOWN_MISSING_NON_BLOCKING, MAX_ASSET_BYTES } from './resource-paths.mjs';
+import { ARCHIVE_MAP, normalizeResourcePath, historicalResourceSha, firstPartyResourceUrl, RESOURCE_REPOSITORY, RESOURCE_ROOT, KNOWN_MISSING_NON_BLOCKING, MAX_ASSET_BYTES } from './resource-paths.mjs';
 export { normalizeResourcePath, RESOURCE_REPOSITORY, RESOURCE_ROOT };
 export { RESOURCE_FALLBACK_IMAGE } from './fallback';
 import { RESOURCE_FALLBACK_IMAGE } from './fallback';
@@ -47,6 +47,7 @@ export function resolveResourceAsset(value: string, sourceSha?: string): Resourc
 }
 
 export function resolveResourceUrl(value: string, sourceSha?: string): string | null {
+  if (!sourceSha && value === ARCHIVE_MAP.repositoryPath) return value.slice('/public'.length);
   const entry = resolveResourceAsset(value, sourceSha);
   if (entry) return entry.immutableUrl;
   const logicalPath = normalizeResourcePath(value);

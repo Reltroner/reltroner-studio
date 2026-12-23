@@ -69,13 +69,17 @@ I also began publishing things. On a smartphone I used **KineMaster** to make Yo
 
 Encountering the *Star Wars* universe and a map of its galaxy helped set off my own worldbuilding. A screenshot dated 12 December shows the Publisher window, a circular map, lines between locations, and a scale across the top. Near the center are labels for the Deep Core and Cosmic World. Farther out are the Colonies, Middle Rim, and Outer Rim.
 
+![Galaxy map in Microsoft Publisher showing the Deep Core, Cosmic World, Colonies, Middle Rim, and Outer Rim](/public/archives/galaxy-map-2018-12-12.png)
+
+*12 December 2018 · [Open the original 1440 × 900 screenshot on Google Drive](https://drive.google.com/file/d/13ipEm3yr59dnGVLYM6-kCTiCu4wMQzr-/view?usp=sharing).*
+
 The image gives me a concrete way to describe the early work. Before I had a published story or a website, I was already arranging places in relation to one another. Looking back in December 2026, I described the ambition that grew from this exercise as building an independent fictional world with its own rules. The map preserves an early influence. Asthortera would change considerably as I kept working.
 
 ## 2019 Naming a civilization
 
 ### 23 February · A date inside the document
 
-The opening of a surviving list reads *2019 feb 23 Name ideas of sentient cosmic civilization*. It is one of the earliest dated records of the names I was collecting for planets, territories, settlements, people, and other elements of a civilization.
+The opening of [*CC name idea.docx*](https://docs.google.com/document/d/1arGAATQ1vnmhNqxWatUJjPEzXlACcrAl/edit?usp=sharing) reads *2019 feb 23 Name ideas of sentient cosmic civilization*. It is one of the earliest dated records of the names I was collecting for planets, territories, settlements, people, and other elements of a civilization.
 
 The list begins with entries such as Anatel, Capella, Dysk, Railya, Depsit, and Thorterdam. In some places I tried several spellings. Some names recur. A few have short notes about what a city or a currency might be called. Near the end of the surviving copy are Delwyn, Rhys, and Sloane.
 
@@ -119,7 +123,7 @@ Two surviving Word files place my early fiction alongside my university years. T
 
 | File and creation date | What survives in the text |
 | --- | --- |
-| *Astortera Civilization story*, 2 February | A chapter title uses Refley. The prose follows Redley, an information technology student in Pencilfania who wants to make a game and earn a living. A letter addressed to Redley Rigel arrives from the head of RDBA. |
+| [*Astortera Civilization story.docx*](https://docs.google.com/document/d/1MnpVBC808NelnDLkja1YSZDeFmoU6hKc/edit?usp=sharing), 2 February | A chapter title uses Refley. The prose follows Redley, an information technology student in Pencilfania who wants to make a game and earn a living. A letter addressed to Redley Rigel arrives from the head of RDBA. |
 | *Chapter 1 unique student*, 15 July | Delwyn packs lunch to save money, goes to campus, and shows an assignment on his phone so a classmate can check it. Redley still appears in an early sentence. In this copy, Rhys Redley signs the letter to Delwyn. |
 
 The old spellings are part of the record. The two versions also share an invitation, a journey to an office overlooking a city at night, and an encounter with Eugene. These are scenes I wrote. The characters' experiences belong to the fiction.
@@ -200,7 +204,7 @@ I place the beginning of [Reltroner HRM](https://github.com/Reltroner/reltroner-
 
 I worked on Laravel and PHP, Blade views, models, migrations, seeders, controllers, services, middleware, and feature tests. Employee records, departments, attendance, leave, tasks, payroll, and management dashboards were at different stages of implementation. A question that looks simple on a form becomes more consequential when deciding who may read or change another employee's record.
 
-The early *Astortera Civilization story* file also carries a modification date of 24 May 2025. The older writing and the new platform overlapped, although I cannot identify the passages edited then.
+One archived copy of *Astortera Civilization story* records a modification on 24 May 2025. The linked Drive copy records a later save on 3 December 2026. Both copies contain the same paragraph text, so the dates alone do not tell me which passages changed in May.
 
 Getting early versions onto Hostinger shared hosting exposed environment differences, migration issues, and role-handling mistakes. One early checkpoint recorded **34 passing tests**. I can trace the ERP Gateway work to around **9 June**. The [hosted HRM application](https://hrm.reltroner.com) and the tests each tell only part of the story of the product.
 

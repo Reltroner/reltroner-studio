@@ -5,13 +5,25 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { resolveHomepageImage, HOMEPAGE_IMAGE_IDS } from "../lib/assets/homepage-assets.mjs";
 import { RESOURCE_SOURCE_SHA, RESOURCE_FALLBACK_IMAGE, requireResourceUrl, resolveResourceAsset, resolveResourceUrl } from "../lib/assets/resource-manifest.ts";
-import { KNOWN_MISSING_NON_BLOCKING, firstPartyResourceUrl, normalizeResourcePath } from "../lib/assets/resource-paths.mjs";
+import { ARCHIVE_MAP, KNOWN_MISSING_NON_BLOCKING, firstPartyResourceUrl, normalizeResourcePath } from "../lib/assets/resource-paths.mjs";
 import { MANDATORY_ASSETS, discoverSourceReferences, gitBlobSha, synchronizeFirstPartyAssets, validateAssetBytes } from "../tools/sync-first-party-assets.mjs";
 import { verifyFirstPartyExport } from "../tools/verify-first-party-export.mjs";
 import { assertApprovedGithubUrl, createGithubClient } from "../tools/sync-resource-manifest.mjs";
 
 const manifest = JSON.parse(await fs.readFile("lib/assets/generated/first-party-manifest.json", "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+
+test("the 2018 map resolves from GitHub and the exported site to the same pinned PNG", async () => {
+  const source = await fs.readFile("content/events/reltroner-epistemic-history-2018-2026.md", "utf8");
+  const authored = ARCHIVE_MAP.repositoryPath;
+  assert.ok(source.includes(`](${authored})`));
+  const published = resolveResourceUrl(authored);
+  assert.equal(published, "/archives/galaxy-map-2018-12-12.png");
+  assert.equal("/public" + published, authored);
+  assert.equal(sha256(await fs.readFile(authored.slice(1))), ARCHIVE_MAP.sha256);
+  assert.equal(resolveResourceUrl("/public/archives/unlisted.png"), null);
+  assert.equal(resolveResourceUrl(authored, RESOURCE_SOURCE_SHA), null);
+});
 
 test("the generated manifest binds one resource commit, Git blobs, SHA-256 digests and confined URLs", () => {
   assert.match(manifest.sourceSha, /^[a-f0-9]{40}$/);
