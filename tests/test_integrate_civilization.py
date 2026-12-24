@@ -217,7 +217,8 @@ class DesignInventoryTest(unittest.TestCase):
         ledger = Path(__file__).resolve().parents[1] / 'data' / 'asthortera' / 'reltronland-civilization-v1.2.0.json'
         tables = json.loads(ledger.read_bytes())['tables']
         names = ('metrics', 'models', 'formula_registry', 'ratifications', 'network_traffic',
-                 'network_backbone_reconciliation', 'orbital_radiator_inventory')
+                 'network_backbone_reconciliation', 'orbital_radiator_inventory', 'energy_demand',
+                 'generation_mix', 'thermal_heat_balance', 'disaster_continuity_energy')
         cls.source_tables = {
             name: [{key: integration.NumericToken(value['decimal']) if isinstance(value, dict) else value
                     for key, value in row.items()} for row in tables[name]['rows']]
@@ -263,6 +264,25 @@ class DesignInventoryTest(unittest.TestCase):
         train['modules'] = '467178'
         with self.assertRaisesRegex(ValueError, 'sector rounding differs'):
             integration.verify_orbital_panel_material(self.tables, self.metrics, self.metric)
+
+    def test_essential_heat_transfer_and_buffer_use_one_dependency_chain(self):
+        receipts = integration.verify_essential_thermal_buffer(self.tables, self.metrics, self.metric)
+        self.assertEqual(receipts, integration.verify_essential_thermal_buffer(self.tables, self.metrics, self.metric))
+        self.assertEqual([Decimal(event['decimal_result']) for event in receipts],
+                         list(map(Decimal, ('14.18410789875', '13.50000126675', '13500.00126675'))))
+        self.assertIn(receipts[0]['source_pointer'], receipts[1]['dependency_pointers'])
+        self.assertIn(receipts[1]['source_pointer'], receipts[2]['dependency_pointers'])
+
+    def test_essential_buffer_rejects_exports_and_stress_scenario_mixup(self):
+        essential = next(row for row in self.tables['thermal_heat_balance'] if row['scenario'] == 'essential')
+        essential['export_PW'] = '6'
+        with self.assertRaisesRegex(ValueError, 'Essential thermal scope'):
+            integration.verify_essential_thermal_buffer(self.tables, self.metrics, self.metric)
+        essential['export_PW'] = '0'
+        nested, stress = self.tables['disaster_continuity_energy']
+        nested['emergency_transfer_PW'] = stress['emergency_transfer_PW']
+        with self.assertRaisesRegex(ValueError, 'Essential thermal scope'):
+            integration.verify_essential_thermal_buffer(self.tables, self.metrics, self.metric)
 
 
 if __name__ == '__main__':

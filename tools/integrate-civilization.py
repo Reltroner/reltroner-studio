@@ -341,6 +341,82 @@ def verify_orbital_panel_material(tables, metrics, metric):
     ]
 
 
+def verify_essential_thermal_buffer(tables, metrics, metric):
+    essential, essential_pointer = metric('RNESM_V02.essential_load', 'PW', 'DISCOVERY')
+    fraction, fraction_pointer = metric('RNESM_V02.essential_fraction', 'fraction', 'DISCOVERY')
+    delivery, delivery_pointer = metric('RNESM_V02.delivery_fraction', 'fraction', 'DISCOVERY')
+    antimatter_eff, antimatter_pointer = metric('AMES.conversion_efficiency', 'fraction', 'DISCOVERY')
+    fusion_eff, fusion_pointer = metric('ORBITAL_ENERGY.fusion_efficiency', 'fraction', 'DISCOVERY')
+    hours, hours_pointer = metric('RTECM.emergency_buffer_hours', 'h', 'RATIFIED')
+    flux, flux_pointer = metric('RTECM.atmospheric_flux_screen', 'W/m2', 'RATIFIED')
+    direct_share, direct_pointer = metric('RTECM.direct_budget_share', 'fraction', 'RATIFIED')
+    area, area_pointer = metric('SPATIAL.combined_domain', 'km2', 'DISCOVERY')
+    capacity, capacity_pointer = metric('IEVTN.capacity', 'PW', 'RATIFIED')
+    _, heat_pointer = metric('RTECM.emergency_heat', 'PW', 'DISCOVERY')
+    _, transfer_pointer = metric('IEVTN.essential_transfer', 'PW', 'DISCOVERY')
+
+    demand_rows = tables['energy_demand']
+    demand = sum(Decimal(row['design_PW']) for row in demand_rows)
+    mix = {row['source']: (i, Decimal(row['share'])) for i, row in enumerate(tables['generation_mix'])}
+    anti_i, anti_share = mix['antimatter']
+    fusion_i, fusion_share = mix['fusion']
+    require(len({row['sector'] for row in demand_rows}) == len(demand_rows) == 7 and
+            len(mix) == len(tables['generation_mix']) and sum(share for _, share in mix.values()) == 1 and
+            (fraction, delivery, antimatter_eff, fusion_eff, anti_share, fusion_share) ==
+            tuple(map(Decimal, ('0.3', '0.9', '0.8', '0.5', '0.65', '0.18'))) and
+            demand * fraction == essential, 'Essential demand or conversion inputs do not reconcile')
+
+    gross = essential / delivery
+    conversion = gross * (anti_share * (1 / antimatter_eff - 1) + fusion_share * (1 / fusion_eff - 1))
+    heat = essential + conversion + gross * (1 - delivery)
+    direct = flux * direct_share * area / 10**9
+    transfer = heat - direct
+    essential_row = next(row for row in tables['thermal_heat_balance'] if row['scenario'] == 'essential')
+    nested_row = next(row for row in tables['disaster_continuity_energy'] if row['scenario'] == 'nested')
+    stress_row = next(row for row in tables['disaster_continuity_energy'] if row['scenario'] == 'additional_stress')
+    require(Decimal(essential_row['export_PW']) == 0 and Decimal(essential_row['domestic_PW']) == essential
+            and Decimal(essential_row['modeled_heat_PW']) == heat
+            and abs(Decimal(essential_row['direct_PW']) - direct) <= Decimal('1e-15')
+            and Decimal(essential_row['offplanet_PW']) == transfer == Decimal(nested_row['emergency_transfer_PW'])
+            and Decimal(nested_row['essential_PW']) == essential < Decimal(stress_row['essential_PW'])
+            and 0 < transfer < capacity and hours == 1, 'Essential thermal scope or emergency buffer differs')
+
+    period = 'essential load with nested monitoring and no exports'
+    return [
+        conditional_receipt(
+            tables, metrics, target_id='RTECM.emergency_heat', unit='PW', model_version='RTECM V0.5',
+            period=period, formula_id='F62',
+            expression='D+G*(.65*(1/.8-1)+.18*(1/.5-1)+(1-delivery))', result=heat,
+            inputs={'essential_PW': str(essential), 'gross_PW': str(gross), 'delivery_fraction': str(delivery),
+                    'antimatter_share': str(anti_share), 'fusion_share': str(fusion_share),
+                    'antimatter_efficiency': str(antimatter_eff), 'fusion_efficiency': str(fusion_eff)},
+            dependencies=[essential_pointer, fraction_pointer, delivery_pointer, antimatter_pointer, fusion_pointer,
+                          f'/tables/generation_mix/{anti_i}/share', f'/tables/generation_mix/{fusion_i}/share',
+                          *(f'/tables/energy_demand/{i}/design_PW' for i in range(len(demand_rows)))],
+            checks=['decimal-equality', 'seven-sector-essential-load', 'no-export-heat-accounting', 'scenario-isolation'],
+            engineering_limit='Modeled heat from the stated essential scenario and conversion losses. This does not establish operating or climate limits.',
+        ),
+        conditional_receipt(
+            tables, metrics, target_id='IEVTN.essential_transfer', unit='PW', model_version='IEVTN V0.1',
+            period=period, formula_id='F65', expression='Q-direct', result=transfer,
+            inputs={'modeled_heat_PW': str(heat), 'direct_screen_W_per_m2': str(flux),
+                    'direct_share': str(direct_share), 'modeled_jurisdiction_km2': str(area)},
+            dependencies=[heat_pointer, flux_pointer, direct_pointer, area_pointer, capacity_pointer],
+            checks=['decimal-equality', 'direct-and-offplanet-rejection-closure', 'independent-emergency-capacity-screen'],
+            engineering_limit='Single essential off-planet allocation under the stated atmospheric screen. Common-mode outage and actual atmospheric limits remain open.',
+        ),
+        conditional_receipt(
+            tables, metrics, target_id='IEVTN.buffer_energy', unit='TWh_thermal', model_version='IEVTN V0.1',
+            period='one civil hour at the nested essential off-planet load', formula_id='F74',
+            expression='essential_offplanet_PW*1000*hours', result=transfer * 1000 * hours,
+            inputs={'essential_offplanet_PW': str(transfer), 'hours': str(hours)},
+            dependencies=[transfer_pointer, hours_pointer],
+            checks=['decimal-equality', 'PW-hour-to-TWh', 'one-hour-thermal-buffer-only'],
+            engineering_limit='Thermal energy sizing for one hour. Electrical storage and survival during a 90-day total Void outage remain separate.',
+        ),
+    ]
+
+
 def independent_checks(tables, metrics, nccm):
     def metric(identifier, unit, status=None):
         index, row = metrics[identifier]
@@ -429,7 +505,8 @@ def independent_checks(tables, metrics, nccm):
     receipt['ratification_id'] = 'rs-ic-' + digest(json.dumps(receipt, sort_keys=True).encode())[:24]
     return [receipt, *verify_monitoring_traffic(tables, metrics, metric),
             *verify_continuity_reserves(tables, metrics, metric), verify_intervention_complexes(tables, metrics, metric),
-            verify_cyber_telemetry(tables, metrics, metric), *verify_orbital_panel_material(tables, metrics, metric)]
+            verify_cyber_telemetry(tables, metrics, metric), *verify_orbital_panel_material(tables, metrics, metric),
+            *verify_essential_thermal_buffer(tables, metrics, metric)]
 
 
 def project(package, spec, nccm):
@@ -477,6 +554,7 @@ def project(package, spec, nccm):
             'intervention-complexes-city-cohort-and-owner-decision',
             'cyber-telemetry-design-baseline-and-single-backbone-budget',
             'orbital-panel-sector-rounding-and-nonoverlapping-material',
+            'essential-thermal-scope-and-one-hour-buffer',
         ]},
         'ratification_events': ratifications,
     }
